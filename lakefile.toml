@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "Erdos142TenFrontiers"
+version = "1.0.0"
+defaultTargets = ["TenFrontiers", "PalomarSolution", "NonVacuity"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "TenFrontiers"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "VerifyAxioms"

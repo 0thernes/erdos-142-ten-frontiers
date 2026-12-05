@@ -1,0 +1,25 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "TenFrontiers.Palomar.fourier_free_l2_density_increment",
+    "TenFrontiers.Palomar.varnavides_density_3_5_quadratic",
+    "TenFrontiers.Palomar.elsholtz_roth_thm_3_5_block_induction",
+    "TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery",
+    "TenFrontiers.Palomar.karingula_lovett_thm_3_k4_maximal_slice_rank",
+    "TenFrontiers.Palomar.l2m_sphere_avoid_2m1_ap",
+    "TenFrontiers.Palomar.exact_block12_container_I3_all_N",
+    "TenFrontiers.Palomar.lu_2026_round9_spectral_dominance",
+    "TenFrontiers.Palomar.sabatini_lemma_2_1_subgroup_density",
+    "TenFrontiers.Palomar.sabatini_class2_baer_abelian_transfer",
+    "TenFrontiers.Palomar.exact_r3_50_51_and_plateau",
+    "TenFrontiers.Palomar.csajbok_nagy_thm_1_2_all_m",
+    "TenFrontiers.Palomar.biased_kap_maker_first_breaker_wins"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

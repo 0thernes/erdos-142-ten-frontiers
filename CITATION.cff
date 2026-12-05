@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Erdős #142 Ten External Frontiers: Zero-Mathlib Lean 4 Formalization"
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-ten-frontiers"
+license: "Apache-2.0"
+version: "1.0.0"
+date-released: "2026-12-04"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "additive combinatorics"
+  - "Erdos problem 142"
+  - "arithmetic progressions"
+  - "Roth numbers"
+  - "cap sets"
+  - "slice rank"
+  - "Baer trick"
+  - "Palomar Registry"

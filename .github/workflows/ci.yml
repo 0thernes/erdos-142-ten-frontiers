@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: Apache-2.0
+# Informational-only 6-kernel, Palomar Comparator & Official Palomar Preflight CI (Lean 4.35.0, zero Mathlib)
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-lean-6kernel:
+    name: Lean 4.35.0 (6-Kernel & Palomar Comparator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install bubblewrap for paranoid kernel sandboxing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Forbidden token audit (0 sorry/admit/native_decide/axiom in proof code)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          pat = re.compile(r'\b(sorry|admit|native_decide|implemented_by|unsafe|partial|ofReduceBool|trustCompiler|sorryAx)\b|^\s*(private\s+)?axiom\b|@\[(extern|csimp)', re.M)
+          files = [
+              pathlib.Path("TenFrontiers.lean"),
+              pathlib.Path("PalomarSolution.lean"),
+              pathlib.Path("VerifyAxioms.lean"),
+              pathlib.Path("NonVacuity.lean"),
+              *sorted(pathlib.Path("TenFrontiers").glob("*.lean")),
+          ]
+          bad = []
+          for p in files:
+              txt = p.read_text(encoding="utf-8")
+              clean = re.sub(r'/-.*?-/', '', txt, flags=re.S)
+              clean = re.sub(r'--.*', '', clean)
+              m = pat.search(clean)
+              if m:
+                  bad.append((str(p), m.group(0)))
+          if bad:
+              print("FORBIDDEN TOKENS:", bad)
+              sys.exit(1)
+          print(f"Forbidden tokens in {len(files)} proof files: 0")
+          PY
+
+      - name: Build zero-Mathlib libraries & isolated zero-import PalomarChallenge
+        run: |
+          lake build
+          lake build PalomarChallenge
+          LEAN_PATH="" lean PalomarChallenge.lean
+          python3 - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path("PalomarChallenge.lean")
+          lines = p.read_text(encoding="utf-8").splitlines()
+          size = p.stat().st_size
+          print(f"PalomarChallenge.lean: {len(lines)} lines, {size} bytes")
+          assert len(lines) <= 300, f"Too many lines: {len(lines)}"
+          assert size <= 32768, f"Too large: {size}"
+          PY
+
+      - name: Audit axioms across all 222 declarations (strictly within [propext, Classical.choice, Quot.sound])
+        run: |
+          lake env lean VerifyAxioms.lean > ci_axioms.txt
+          diff -u --strip-trailing-cr AXIOMS.txt ci_axioms.txt
+          python3 - <<'PY'
+          import pathlib, re, sys
+          raw = pathlib.Path("ci_axioms.txt").read_text(encoding="utf-8")
+          # Join continuation lines (indented wrapped axiom lists)
+          joined = []
+          for line in raw.splitlines():
+              if line.startswith(" ") and joined:
+                  joined[-1] += " " + line.strip()
+              else:
+                  joined.append(line.strip())
+          entries = [l for l in joined if "depends on axioms" in l or "does not depend on any axioms" in l]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = []
+          for l in entries:
+              m = re.search(r"'([^']+)'", l)
+              name = m.group(1) if m else ""
+              am = re.search(r"\[(.*)\]", l)
+              axs = [a.strip() for a in am.group(1).split(",") if a.strip()] if am else []
+              for a in axs:
+                  if a not in allowed:
+                      bad.append((name, a))
+          print(f"Audited {len(entries)} declarations; disallowed axioms: {len(bad)}")
+          assert len(entries) >= 220, f"Unexpected declaration count: {len(entries)}"
+          if bad:
+              for b in bad[:20]: print("BAD:", b)
+              sys.exit(1)
+          PY
+
+      - name: Standalone leanchecker & leanchecker-paranoid
+        run: |
+          lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker --fresh TenFrontiers
+          lake env leanchecker --fresh NonVacuity
+          lake env leanchecker-paranoid --fresh PalomarSolution
+          lake env leanchecker-paranoid --fresh NonVacuity
+
+      - name: Palomar 6-kernel replay (lake check --paranoid & lake comparator --paranoid)
+        run: |
+          lake check --paranoid
+          lake comparator --config comparator.json --paranoid
+
+      - name: Verify all 10 negative Falsify variants fail elaboration
+        run: |
+          for f in Falsify/*.lean; do
+            if lake env lean "$f" >/dev/null 2>&1; then
+              echo "UNEXPECTEDLY PROVED: $f"
+              exit 1
+            fi
+            echo "fails as expected: $f"
+          done
+
+      - name: Tamper-injecting negative comparator test
+        run: |
+          rm -rf /tmp/neg_palomar
+          cp -r . /tmp/neg_palomar
+          python3 - <<'PY'
+          p = "/tmp/neg_palomar/PalomarSolution.lean"
+          s = open(p, encoding="utf-8").read()
+          old = "  TenFrontiers.CsajbokNagy.csajbok_nagy_thm_1_2_all_m m hm"
+          assert old in s
+          open(p, "w", encoding="utf-8").write(s.replace(old, "  by sorry", 1))
+          PY
+          (cd /tmp/neg_palomar && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
+          rm -rf /tmp/neg_palomar
+
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

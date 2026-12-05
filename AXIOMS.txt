@@ -1,0 +1,238 @@
+'TenFrontiers.BiasedMakerBreaker.potential_breakerStep_add_vdeg' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.vdeg_breakerStep_le' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.potential_makerStep_eq' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.no_empty_of_potential_lt' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.valid_breakerStep' depends on axioms: [propext]
+'TenFrontiers.BiasedMakerBreaker.valid_breakerSteps' depends on axioms: [propext]
+'TenFrontiers.BiasedMakerBreaker.valid_makerStep' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.pickBest_mem' depends on axioms: [propext]
+'TenFrontiers.BiasedMakerBreaker.pickBest_max' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.greedyMoves_properties' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.biased_erdos_selfridge_breaker_first' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.biased_erdos_selfridge_maker_first' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.allKAPs_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.allKAPs_potential_eq' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.kap_count_upper' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.BiasedMakerBreaker.biased_kap_maker_first_breaker_wins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.CapSetTransfer.listProd_length' depends on axioms: [propext]
+'TenFrontiers.CapSetTransfer.mem_listProd' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.listProd_nodup' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.cap_product_lifting' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.checkCapF3_sound' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.capF3_3_valid' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.capF3_4_valid' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.mv2_mono' does not depend on any axioms
+'TenFrontiers.CapSetTransfer.mv2_strict_mono' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.mv2_scale' depends on axioms: [propext]
+'TenFrontiers.CapSetTransfer.perron_2x2_lower_all_powers' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.perron_2x2_upper_all_powers' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CapSetTransfer.lu_2026_round9_spectral_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.CountingContainers.isKAPFreeMaskB_eq_true_iff' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.submultiplicativity_I_k' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.block_container_upper_I_k' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.countKAPFree_le_two_pow' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.block_container_two_pow_rem' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.submask_kapFree' depends on axioms: [propext]
+'TenFrontiers.CountingContainers.exponential_lower_bound_I_k' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.exact_I3_3' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.exact_I3_9' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.exact_I3_12' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.disjoint_3ap_container_all_N' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CountingContainers.exact_block12_container_I3_all_N' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CsajbokNagy.completeAvoid21Zm_to_complete3APFreeZm' does not depend on any axioms
+'TenFrontiers.CsajbokNagy.csajbok_nagy_lemma_3_2' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CsajbokNagy.rComplete_base' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.CsajbokNagy.csajbok_nagy_lemma_3_3_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.CsajbokNagy.csajbok_nagy_cor_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.CsajbokNagy.csajbok_nagy_thm_1_2_ge_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.CsajbokNagy.csajbok_nagy_thm_1_2_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.nonMidpointReducible_mono' does not depend on any axioms
+'TenFrontiers.ElsholtzRoth.nonMidpointReducible_of_removalOrder' depends on axioms: [propext]
+'TenFrontiers.ElsholtzRoth.reducible_histogram_3ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_lemma_3_3_block_reducible' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_thm_3_5_block_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.ElsholtzRoth.mod2Q_window_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.half_interval_reducible' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ElsholtzRoth.F1_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_lemma_4_2_E_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_prop_4_5_T3_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_T3_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.inEBool_iff' depends on axioms: [propext]
+'TenFrontiers.ElsholtzRoth.inT3Bool_iff' depends on axioms: [propext]
+'TenFrontiers.ElsholtzRoth.t3GridCard_10_5_16_eq' does not depend on any axioms
+'TenFrontiers.ElsholtzRoth.t3_40_exact_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ElsholtzRoth.elsholtz_roth_T3_beats_EHPS_and_555tery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.ExactR3.r3_mono' does not depend on any axioms
+'TenFrontiers.ExactR3.nodup_filter' depends on axioms: [propext]
+'TenFrontiers.ExactR3.length_filter_add_not' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.length_filter_le_of_imp' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.length_filter_le_one_of_eq' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.r3_step_one' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.nodup_map_inj' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.is3APFree_window_le' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.is3APFree_reflect' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.filter_reflect_right_eq_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.reflection_half_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.testBit_availBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.count_unbanned_le_popBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.count_unbanned_le_pop28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.testBit_banFrom_imp' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.refuteScan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.r3_upper_of_refuteSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.is3APFree_of_check' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.r3_le_N' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.ExactR3.valid_r3Tbl_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.valid_r3TblFast_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.r3_ub_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.exact_r3_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.exact_r3_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.ExactR3.exact_r3_plateau_41_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_congr' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_le' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_add' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_const' depends on axioms: [propext]
+'TenFrontiers.DensityIncrement.sumNat_mul_left' depends on axioms: [propext]
+'TenFrontiers.DensityIncrement.sumNat_mul_right' depends on axioms: [propext]
+'TenFrontiers.DensityIncrement.sumNat_swap' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_split' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.sumNat_indicator_le_card' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.discrete_l2_variance_identity' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.fourier_free_l2_density_increment' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.varnavides_3ap_counting_all_N' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.isR3Bound_8_4' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.DensityIncrement.varnavides_density_3_5_quadratic' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.FieldOps.add_zero' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.neg_add_cancel' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.add_left_cancel' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.mul_one' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.right_distrib' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.mul_zero' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.zero_mul' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.mul_neg' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.neg_mul' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.inv_mul_cancel' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.mul_ne_zero' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_zero' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_congr' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_add' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_mul_left' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_mul_right' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_swap' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.fsum_single' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FieldOps.exists_nonzero_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.RankinAndSlice.FinAbGroup.add_zero' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.neg_add_cancel' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.add_left_cancel' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.neg_add' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.neg_neg' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.phi4AP_right_inv' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.FinAbGroup.pairs_length' depends on axioms: [propext]
+'TenFrontiers.RankinAndSlice.FinAbGroup.pairs_complete' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.FinAbGroup.pairs_nodup' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.karingula_lovett_thm_3_k4_maximal_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_add' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_mul_const' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_const' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_congr_on_window' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_eq_zero_of_const_on' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fwdDiff_succ_mul_linear' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.fact_pos' does not depend on any axioms
+'TenFrontiers.RankinAndSlice.fwdDiff_linear_pow' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.l2m_sphere_avoid_2m1_ap' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.behrend_euclidean_sphere_3ap_free' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.RankinAndSlice.quartic_l4_sphere_5ap_free' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Sabatini.GroupOps.mul_left_cancel' does not depend on any axioms
+'TenFrontiers.Sabatini.GroupOps.mul_right_cancel' does not depend on any axioms
+'TenFrontiers.Sabatini.GroupOps.inv_one' does not depend on any axioms
+'TenFrontiers.Sabatini.GroupOps.inv_inv' does not depend on any axioms
+'TenFrontiers.Sabatini.GroupOps.inv_mul' does not depend on any axioms
+'TenFrontiers.Sabatini.GroupOps.pow_one' depends on axioms: [propext]
+'TenFrontiers.Sabatini.GroupOps.pow_comm_mul' depends on axioms: [propext]
+'TenFrontiers.Sabatini.GroupOps.pow_mul_of_comm' depends on axioms: [propext]
+'TenFrontiers.Sabatini.GroupOps.pow_add' depends on axioms: [propext]
+'TenFrontiers.Sabatini.GroupOps.isKAPFree_left_translate' does not depend on any axioms
+'TenFrontiers.Sabatini.sabatini_lemma_2_1_subgroup_density' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.comm_isCentral' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.central_one' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.central_mul' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.central_inv' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.mul_comm_swap' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.swap_mul' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_self' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_inv_eq_swap' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_central_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_central_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_mul_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_mul_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_inv_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_inv_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_sq_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_sq_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_sq_eq_comm_eval_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.comm_sq_eq_comm_eval_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_well_defined' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.eval_inj' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.beta_isCentral' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_self' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_inv_eq_swap' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_sq_eq_comm' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.evalRep_oplusRep' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.eval_oplus' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.eval_zeroH0' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.eval_negH0' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.eval_centralToH0' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_central_right' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_central_left' does not depend on any axioms
+'TenFrontiers.Sabatini.Class2Group.beta_oplus_left' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.beta_oplus_right' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.oplus_comm' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.oplus_assoc' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.zero_oplus' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.oplus_zero' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.neg_oplus' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.oplus_neg' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.sabatini_baer_abelian' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.eval_baer_pow' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.beta_baer_pow_right' depends on axioms: [Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.sabatini_baer_prog_forward' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.sabatini_baer_prog_reverse' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.sabatini_baer_k_ap_free_iff' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Sabatini.Class2Group.sabatini_class2_density_transfer' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.fourier_free_l2_density_increment' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.varnavides_density_3_5_quadratic' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.elsholtz_roth_thm_3_5_block_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.Palomar.karingula_lovett_thm_3_k4_maximal_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TenFrontiers.Palomar.l2m_sphere_avoid_2m1_ap' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.exact_block12_container_I3_all_N' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.lu_2026_round9_spectral_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.Palomar.sabatini_lemma_2_1_subgroup_density' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.sabatini_class2_baer_abelian_transfer' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.Palomar.exact_r3_50_51_and_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.Palomar.csajbok_nagy_thm_1_2_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.Palomar.biased_kap_maker_first_breaker_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_area1_l2_and_varnavides' does not depend on any axioms
+'TenFrontiers.NonVacuity.nonvac_area2_elsholtz_roth' does not depend on any axioms
+'TenFrontiers.NonVacuity.nonvac_area3_slice_rank_and_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_area4_counting_containers' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_area5_caps_and_lu' does not depend on any axioms
+'TenFrontiers.NonVacuity.nonvac_area6_sabatini' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_area7_exact_r3' does not depend on any axioms
+'TenFrontiers.NonVacuity.nonvac_area8_csajbok_nagy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_area9_biased_game' depends on axioms: [propext, Classical.choice, Quot.sound]
