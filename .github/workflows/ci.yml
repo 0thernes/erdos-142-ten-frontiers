@@ -70,7 +70,7 @@ jobs:
           assert size <= 32768, f"Too large: {size}"
           PY
 
-      - name: Audit axioms across all 222 declarations (strictly within [propext, Classical.choice, Quot.sound])
+      - name: Audit axioms across all declarations (strictly within [propext, Classical.choice, Quot.sound])
         run: |
           lake env lean VerifyAxioms.lean > ci_axioms.txt
           diff -u --strip-trailing-cr AXIOMS.txt ci_axioms.txt
@@ -96,7 +96,7 @@ jobs:
                   if a not in allowed:
                       bad.append((name, a))
           print(f"Audited {len(entries)} declarations; disallowed axioms: {len(bad)}")
-          assert len(entries) >= 220, f"Unexpected declaration count: {len(entries)}"
+          assert len(entries) >= 215, f"Unexpected declaration count: {len(entries)}"
           if bad:
               for b in bad[:20]: print("BAD:", b)
               sys.exit(1)

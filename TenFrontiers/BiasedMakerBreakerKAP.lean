@@ -263,14 +263,18 @@ private theorem length_filter_ne_lt {board : List Nat} {y : Nat} (hy : y ∈ boa
     · have hsub := ih hmem
       cases a != y <;> simp <;> omega
 
-/-- Core biased Beck lemma: `r` greedy Breaker moves remove at least `r * vdeg H_after x`
-for every surviving vertex `x ∈ remBoard`! -/
+/-- Core biased Beck lemma: `r` greedy Breaker moves partition `board` into `ys ⊔ rem` (`ys.Nodup`)
+and remove at least `r * vdeg H_after x` for every surviving vertex `x ∈ rem`! -/
 theorem greedyMoves_properties (b k : Nat) :
     ∀ (r : Nat) (board : List Nat) (H : List (List Nat)),
       board.Nodup →
       let (ys, rem) := greedyMoves b k r board H
       rem.Nodup ∧
+      ys.Nodup ∧
+      (∀ y, y ∈ ys → y ∈ board) ∧
       (∀ x, x ∈ rem → x ∈ board) ∧
+      (∀ y, y ∈ ys → y ∉ rem) ∧
+      (∀ x, x ∈ board → x ∈ ys ∨ x ∈ rem) ∧
       (ys.length = min r board.length) ∧
       (rem.length + ys.length = board.length) ∧
       (∀ x, x ∈ rem →
@@ -280,13 +284,15 @@ theorem greedyMoves_properties (b k : Nat) :
   | zero =>
     intro board H hnd
     simp only [greedyMoves, breakerSteps, List.length_nil, Nat.zero_min, Nat.add_zero, Nat.zero_mul]
-    exact ⟨hnd, fun _ h => h, trivial, trivial, fun _ _ => Nat.le_refl _⟩
+    exact ⟨hnd, List.nodup_nil, (fun _ hy => by cases hy), (fun _ h => h), (fun _ hy => by cases hy),
+      (fun _ h => Or.inr h), trivial, trivial, (fun _ _ => Nat.le_refl _)⟩
   | succ r ih =>
     intro board H hnd
     cases board with
     | nil =>
       simp only [greedyMoves, breakerSteps, List.length_nil, Nat.min_zero, Nat.add_zero]
-      exact ⟨List.nodup_nil, fun _ h => h, trivial, trivial, fun _ hx => by cases hx⟩
+      exact ⟨List.nodup_nil, List.nodup_nil, (fun _ hy => by cases hy), (fun _ h => h),
+        (fun _ hy => by cases hy), (fun _ h => Or.inr h), trivial, trivial, (fun _ hx => by cases hx)⟩
     | cons v vs =>
       simp only [greedyMoves]
       let y := pickBest b k H (v :: vs)
@@ -298,10 +304,29 @@ theorem greedyMoves_properties (b k : Nat) :
       have ih_res := ih board' H' hnd'
       rcases hgm : greedyMoves b k r board' H' with ⟨ys, rem⟩
       rw [hgm] at ih_res
-      rcases ih_res with ⟨hrem_nd, hrem_sub, hys_len, hrem_len, hpot⟩
-      refine ⟨hrem_nd, ?_, ?_, ?_, ?_⟩
+      rcases ih_res with ⟨hrem_nd, hys_nd, hys_sub, hrem_sub, hdisj, hcov, hys_len, hrem_len, hpot⟩
+      have hy_not_b' : y ∉ board' := fun hm => by
+        have hb := (List.mem_filter.1 hm).2
+        simp at hb
+      refine ⟨hrem_nd, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+      · exact List.nodup_cons.2 ⟨fun hy_ys => hy_not_b' (hys_sub y hy_ys), hys_nd⟩
+      · intro z hz
+        rcases List.mem_cons.1 hz with rfl | htl
+        · exact hy_mem
+        · exact (List.mem_filter.1 (hys_sub z htl)).1
       · intro x hx
         exact (List.mem_filter.1 (hrem_sub x hx)).1
+      · intro z hz hzr
+        rcases List.mem_cons.1 hz with rfl | htl
+        · exact hy_not_b' (hrem_sub y hzr)
+        · exact hdisj z htl hzr
+      · intro x hx
+        by_cases hxy : x = y
+        · exact Or.inl (hxy ▸ List.mem_cons_self ..)
+        · have hxb' : x ∈ board' := List.mem_filter.2 ⟨hx, by simp [hxy]⟩
+          rcases hcov x hxb' with hin | hrem_in
+          · exact Or.inl (List.mem_cons_of_mem y hin)
+          · exact Or.inr hrem_in
       · simp only [List.length_cons] at hlen' ⊢
         rw [hys_len]
         have hb' : board'.length = vs.length := by omega
@@ -315,7 +340,6 @@ theorem greedyMoves_properties (b k : Nat) :
         have hstep1 : potential b k H' + vdeg b k H y = potential b k H :=
           potential_breakerStep_add_vdeg b k H y
         have hstep_ih := hpot x hx
-        -- Monotonicity of vdeg across ys and y:
         have hmono_steps : ∀ (L : List Nat) (G : List (List Nat)),
             vdeg b k (breakerSteps G L) x ≤ vdeg b k G x := by
           intro L
@@ -332,7 +356,8 @@ theorem greedyMoves_properties (b k : Nat) :
         omega
 
 /-- Inductive winning semantics for Breaker in the biased `(1 : q)` Maker–Breaker game:
-- `breakerTurn = true`: Breaker removes `min q board.length` vertices `ys` from `board`, transitioning to `false`.
+- `breakerTurn = true`: Breaker chooses a duplicate-free subset `ys ⊆ board` of size `min q board.length`
+  disjointly partitioning `board` into `ys ⊔ rem`, transitioning to `(rem, breakerSteps H ys, false)`.
 - `breakerTurn = false`: For EVERY Maker move `x ∈ board`, Breaker wins from `(board \ {x}, makerStep H x, true)`.
 - At every state, `[] ∉ H` (Maker has not completed a winning set). -/
 inductive BreakerWinsBiased (q : Nat) : List Nat → List (List Nat) → Bool → Prop where
@@ -342,8 +367,12 @@ inductive BreakerWinsBiased (q : Nat) : List Nat → List (List Nat) → Bool �
   | breaker_move (board : List Nat) (H : List (List Nat))
       (ys rem : List Nat)
       (hwin : ∀ e, e ∈ H → e ≠ [])
-      (hys_len : ys.length = min q board.length)
+      (hys_nd : ys.Nodup)
+      (hys_sub : ∀ y, y ∈ ys → y ∈ board)
       (hrem_sub : ∀ x, x ∈ rem → x ∈ board)
+      (hdisj : ∀ y, y ∈ ys → y ∉ rem)
+      (hcover : ∀ x, x ∈ board → x ∈ ys ∨ x ∈ rem)
+      (hys_len : ys.length = min q board.length)
       (hrem_len : rem.length + ys.length = board.length)
       (hnext : BreakerWinsBiased q rem (breakerSteps H ys) false) :
       BreakerWinsBiased q board H true
@@ -376,9 +405,9 @@ theorem biased_erdos_selfridge_breaker_first (q k : Nat) (hq : 1 ≤ q) :
       have hgm_props := greedyMoves_properties (q + 1) k q (v :: vs) H hnd
       rcases hgm : greedyMoves (q + 1) k q (v :: vs) H with ⟨ys, rem⟩
       rw [hgm] at hgm_props
-      rcases hgm_props with ⟨hrem_nd, hrem_sub, hys_len, hrem_len, hpot_bound⟩
+      rcases hgm_props with ⟨hrem_nd, hys_nd, hys_sub, hrem_sub, hdisj, hcov, hys_len, hrem_len, hpot_bound⟩
       have hnoE_H : ∀ e, e ∈ H → e ≠ [] := no_empty_of_potential_lt _ _ H hpot
-      apply BreakerWinsBiased.breaker_move (v :: vs) H ys rem hnoE_H hys_len hrem_sub hrem_len
+      apply BreakerWinsBiased.breaker_move (v :: vs) H ys rem hnoE_H hys_nd hys_sub hrem_sub hdisj hcov hys_len hrem_len
       -- Now it is Maker's turn on (rem, H' := breakerSteps H ys)
       let H' := breakerSteps H ys
       have hpot_H' : potential (q + 1) k H' ≤ potential (q + 1) k H := by

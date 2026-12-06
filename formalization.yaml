@@ -4,43 +4,42 @@ version: "v0.4"
 release_version: "1.0.0"
 
 project:
-  name: "Erdős #142 Ten External Frontiers: Zero-Mathlib Lean 4 Formalization of 2026 Additive Combinatorics Theorems (Sabatini, Csajbók–Nagy, Elsholtz–Roth, Karingula–Lovett, Lu, Lewko, Varnavides, Biased Games, Counting Containers, and Exact r_3(50)=16, r_3(51)=17)"
+  name: "Progression-Free Sets Across Additive Combinatorics: Zero-Mathlib Lean 4 Formalization of Sabatini (2026), Csajbók–Nagy (2026), Karingula–Lovett (2026), Elsholtz–Roth Discrete Block Induction (2026), Exact Roth Numbers r_3(50)=16 and r_3(51)=17, Integer l_{2m}-Spheres, Varnavides 3-AP Counting, and Biased k-AP Maker–Breaker Games"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization (222 audited theorems across 9 standalone modules and a
-    zero-import 244-line PalomarChallenge.lean / PalomarSolution.lean surface covering 13 flagship
-    theorems strictly within Lean's standard axioms [propext, Classical.choice, Quot.sound], with
-    zero sorry, zero admit, zero native_decide, and zero custom axioms; 6 of the 13 Palomar
-    declarations are strictly constructive within [propext, Quot.sound] with zero Classical.choice)
-    spanning ten external frontiers of Erdős Problem #142 (progression-free sets and Roth numbers):
-    (1) Fourier-free integer L^2 variance identity and pigeonhole density increment (motivated by
-    Lewko 2026) plus Varnavides' 1959 quantitative quadratic lower bound on 3-APs at density >= 3/5
-    for all N;
-    (2) Elsholtz-Roth (2026, arXiv:2611.40206v1) Theorem 3.5 arbitrary-dimension Block Induction
-    B -> B+(F, beta) at arbitrary resolution 4Q, together with exact kernel-checked verification
-    of the 3D block T_3(1/8, 2/5) on (Z/40Z)^3 (exact cardinality 10,522 / 64,000), strictly beating
-    both EHPS 2024 ((10522/64000)^2 > (7/24)^3) and 555tery 2026 ((10522/64000)^2 > (73/250)^3);
-    (3) Karingula-Lovett (2026, arXiv:2609.27044v1) Theorem 3 proving maximal slice rank >= |G| for
-    every faithful 4-AP tensor over every field F and finite abelian group G via 12|34-flattening
-    and constructive Gaussian elimination, plus Behrend-Rankin general l_{2m}-sphere (2m+1)-AP-freeness
-    in Z^d for all d, m >= 1 via exact forward differences;
-    (4) Exact block-12 hypergraph container compression for counting 3-AP-free subsets I_3(N) <=
-    705^(N/12) * 2^(N % 12) for all N with exact kernel-checked I_3(12) = 705 < 7^4 = 2401;
-    (5) Cap-set product lifting in F_3^n plus exact integer verification of ZeHua Lu (2026,
-    arXiv:2611.30110v1, App. A.4) Round-9 2x2 spectral transfer matrix dominance for P_0, P_1, P_2
-    and exact 1000th-power inequality certifying Lambda > 2.22920646813;
-    (6) Luca Sabatini (2026, arXiv:2611.14464v1) Lemma 2.1 finite-group k-AP subgroup density
-    monotonicity |A| * |H| <= r_k(H) * |G| and Lemmas 3.2-3.3 generalized even-order Baer trick
-    constructing an abelian group (H_0, +) on H^2 Z(H) preserving k-AP-freeness for every k in any
-    class-2 nilpotent group (both strictly constructive in [propext, Quot.sound]);
-    (7) Exact kernel-checked Roth numbers extending past N = 49 via a Reflection Half-Split bitmask
-    forward-elimination engine: r_3(50) = 16, r_3(51) = 17, and the complete plateau r_3(N) = 16
-    for all 41 <= N <= 50;
-    (8) Bence Csajbok and Zoltan Lorant Nagy (2026, arXiv:2606.30186v1) complete Theorem 1.2
-    constructing complete 3-AP-free subsets of Z_m of size < 2 * sqrt(m) for every integer m >= 1;
-    (9) Biased (1:q) Beck / Erdos-Selfridge Maker-Breaker potential theorem for k-APs showing
-    N*(N-1) < 2*(k-1)*(q+1)^(k-1) guarantees Breaker wins Maker-first for all N, k >= 3, q >= 1;
-    (10) Standalone Palomar Registry packaging with independent 6-kernel replay and 10 negative
-    falsification tests.
+    Zero-Mathlib Lean 4.35.0 formalization of ten self-contained theorems on progression-free sets
+    and arithmetic progressions in an isolated, zero-import 206-line PalomarChallenge.lean /
+    PalomarSolution.lean contract (all audited strictly within [propext, Classical.choice, Quot.sound]
+    with zero sorry, zero admit, zero native_decide, and zero custom axioms; four of the ten
+    compared declarations use only [propext, Quot.sound] with zero Classical.choice):
+    (1) Sabatini (2026, arXiv:2611.14464v1) Lemma 2.1 proving finite-group k-AP subgroup/subset
+    density monotonicity |A| * |H| <= r_H * |G|;
+    (2) Sabatini (2026, arXiv:2611.14464v1) Lemmas 3.2-3.3 constructing, for any class-2 nilpotent
+    group H (finite or infinite), an abelian group structure on H^2 Z(H) whose right k-progressions
+    coincide with those of H for every k;
+    (3) Csajbok and Nagy (2026, arXiv:2606.30186v1) complete Theorem 1.2 constructing a complete
+    3-AP-free subset A of Z/mZ with |A|^2 < 4m for every positive integer m >= 1;
+    (4) Karingula and Lovett (2026, arXiv:2609.27044v1) Theorem 3 for k = 4 proving that every
+    faithful 4-AP tensor S : G^4 -> F over any field F and finite abelian group G has slice rank
+    at least |G|;
+    (5) Elsholtz and Roth (2026, arXiv:2611.40206v1) Theorem 3.5 discrete arbitrary-dimension block
+    induction B -> B+(F, beta) at resolution 4Q;
+    (6) Elsholtz and Roth (2026, arXiv:2611.40206v1) Proposition 4.5 discrete 3D block T_3(1/8, 2/5)
+    on (Z/40Z)^3: non-midpoint reducibility of T3Block 10 5 16, exact boolean-to-proposition
+    equivalence inT3Bool <-> T3Block, exact cardinality 10,522 / 64,000, and strict integer
+    per-dimension density inequalities 10522^2 * 24^3 > 7^3 * 64000^2 and
+    10522^2 * 250^3 > 73^3 * 64000^2;
+    (7) Exact kernel-checked Roth numbers r_3(50) = 16, r_3(51) = 17, and the plateau r_3(N) = 16
+    for every 41 <= N <= 50;
+    (8) Behrend-Rankin integer l_{2m}-sphere (2m+1)-AP-freeness in Z^d for all d and m >= 1;
+    (9) Quantitative Varnavides-type counting lower bound: for every N and subset A of {0,...,N-1}
+    with 3*N <= 5*|A|, 4*Q*N <= 2560*count3APs(N, A) + 560*Q^2 with Q = floor(N/300) (forcing
+    Omega(N^2) non-trivial 3-APs for all N >= 300);
+    (10) Biased (1:q) Beck / Erdos-Selfridge k-AP Maker-Breaker theorem with exact disjoint
+    board-partition rules: N*(N-1) < 2*(k-1)*(q+1)^(k-1) guarantees Breaker wins Maker-first for
+    all N, k >= 3, and q >= 1.
+    The repository also includes companion verified modules in TenFrontiers/ outside the
+    PalomarChallenge surface (integer L^2 variance increment, block-12 counting container upper
+    bound for I_3(N), and cap-set transfer matrix Round-9 spectral checks).
   authors:
     - name: "Alexander Stephen Donahue"
       orcid: "0009-0006-8168-9648"
@@ -75,8 +74,8 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Formalizes Lemma 2.1 (sabatini_lemma_2_1_subgroup_density) and Lemmas 3.2-3.3
-      (sabatini_class2_baer_abelian_transfer and sabatini_class2_density_transfer) strictly
-      constructively in [propext, Quot.sound] with zero Classical.choice.
+      (sabatini_class2_baer_abelian_transfer) strictly constructively within [propext, Quot.sound]
+      with zero Classical.choice.
   - title: "Small complete 3-term progression free sets in cyclic groups and vector spaces"
     authors:
       - "Bence Csajbok"
@@ -87,22 +86,8 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Formalizes the complete binary R-complete doubling construction for m >= 81 together with
-      explicitly verified finite witnesses for all 1 <= m <= 80, proving Theorem 1.2 for every
-      positive integer m >= 1.
-  - title: "A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers"
-    authors:
-      - "Christian Elsholtz"
-      - "Arnd Roth"
-    id: "https://arxiv.org/abs/2611.40206"
-    type: "article"
-    location: "Theorem 3.5 (Block induction B -> B+(F, beta)), Lemma 4.2 (E-block), and Proposition 4.5 (3D block T_3(1/8, 2/5))"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Formalizes the general-dimension Block Induction step at arbitrary resolution 4Q together with
-      the exact cardinality 10,522 / 64,000 of T_3(1/8, 2/5) on (Z/40Z)^3 and exact integer
-      verification that it beats both EHPS 2024 (7/24)^3 and 555tery 2026 (73/250)^3.
+      Formalizes the binary R-complete doubling construction for all m >= 81 together with verified
+      complete 3-AP-free witnesses for all 1 <= m <= 80, proving Theorem 1.2 for every integer m >= 1.
   - title: "Limitations of the slice rank method in additive combinatorics"
     authors:
       - "Sankeerth Rao Karingula"
@@ -113,33 +98,23 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Formalizes Theorem 3 for k = 4 over every field F and every finite abelian group G via the
-      12|34-flattening bijection phi(x,y) = (2y-x, 3y-2x) with explicit inverse (3z-2w, 2z-w) and
+      Formalizes the k = 4 case of Theorem 3 over every field F and every finite abelian group G via
+      the 12|34-flattening bijection phi(x,y) = (2y-x, 3y-2x) with explicit inverse (3z-2w, 2z-w) and
       constructive Gaussian pivot elimination.
-  - title: "A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets"
+  - title: "A tower of reducible sets and new lower bounds for three-term progression-free sets in F_p^n and in the integers"
     authors:
-      - "ZeHua Lu"
-    id: "https://arxiv.org/abs/2611.30110"
+      - "Christian Elsholtz"
+      - "Arnd Roth"
+    id: "https://arxiv.org/abs/2611.40206"
     type: "article"
-    location: "Appendix A.4 (Round-9 integer 2x2 transfer matrices P_0, P_1, P_2, spectral dominance against J, and 1000th-power inequality A.6)"
+    location: "Theorem 3.5 (Discrete resolution-4Q block induction B -> B+(F, beta)) and Proposition 4.5 (3D block T_3(1/8, 2/5) on (Z/40Z)^3)"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Formalizes the exact integer Perron-Frobenius witness criteria for 2x2 nonnegative matrices and
-      verifies the Round-9 matrices P_0, P_1, P_2 and exact 1000th-power comparison S*(2500*222920646813)^1000
-      < J*(5573*10^11)^1000 certifying Lambda > 2.22920646813 without floating point.
-  - title: "A Fourier-Free Density-Increment Proof of Roth's Theorem"
-    authors:
-      - "Mark Lewko"
-    id: "https://arxiv.org/abs/2605.19310"
-    type: "article"
-    location: "Elementary L^2 energy / variance pigeonhole density increment paradigm"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Provides motivation for the exact integer L^2 variance identity and pigeonhole density
-      increment theorem in TenFrontiers/FourierFreeDensityIncrement.lean; the full iterative
-      Roth bound r_3(N) = o(N) is not claimed here.
+      Formalizes the discrete resolution-4Q Block Induction step (elsholtz_roth_thm_3_5_block_induction)
+      and the 3D discrete block T_3(1/8, 2/5) on (Z/40Z)^3 (elsholtz_roth_T3_beats_EHPS_and_555tery),
+      including non-midpoint reducibility, exact equivalence inT3Bool <-> T3Block, exact grid count
+      10,522 / 64,000, and strict integer comparison against (7/24)^3 and (73/250)^3.
   - title: "On certain sets of positive density"
     authors:
       - "P. Varnavides"
@@ -149,8 +124,9 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Formalizes the explicit counting averaging theorem at density >= 3/5 (using kernel-verified
-      r_3(8) = 4), yielding 4*Q*N <= 2560 * count3APs N A + 560 * Q^2 with Q = N / 300 for all N.
+      Formalizes the explicit counting averaging bound at density >= 3/5 (using kernel-verified
+      r_3(8) = 4): 4*Q*N <= 2560*count3APs(N, A) + 560*Q^2 with Q = floor(N/300), yielding
+      Omega(N^2) non-trivial 3-APs for all N >= 300.
   - title: "On a combinatorial game"
     authors:
       - "Paul Erdos"
@@ -161,19 +137,20 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Formalizes the general biased (1:q) potential theorem for arbitrary finite hypergraphs and
-      instantiates it to k-APs on [0, N) for all N, k >= 3, q >= 1.
+      Formalizes the general biased (1:q) potential theorem for arbitrary finite hypergraphs under
+      exact disjoint board-partition semantics and instantiates it to k-APs on {0, ..., N-1} for
+      all N, k >= 3, and q >= 1.
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 verification of all 13 compared declarations in the
+    Complete zero-Mathlib Lean 4.35.0 verification of all 10 compared declarations in the
     zero-import PalomarChallenge.lean / PalomarSolution.lean contract strictly within
-    [propext, Classical.choice, Quot.sound] (0 sorry, 0 admit, 0 native_decide, 0 custom axioms),
-    with 6 of the 13 Palomar declarations strictly constructive in [propext, Quot.sound]. The full
-    repository audits 222 declarations across TenFrontiers/ (9 modules), PalomarSolution.lean, and
+    [propext, Classical.choice, Quot.sound] (0 sorry, 0 admit, 0 native_decide, 0 custom axioms;
+    4 of the 10 declarations strictly constructive in [propext, Quot.sound]). The broader repository
+    audits 219 declarations across 9 modules in TenFrontiers/, PalomarSolution.lean, and
     NonVacuity.lean, plus 10 negative falsification tests in Falsify/. This repository formalizes
-    landmark theorems across ten external frontiers surrounding Erdos Problem #142; it does not
-    claim a solution to the open asymptotic formula conjecture of Erdos #142 itself.
+    the ten stated additive combinatorics theorems; it does not claim a solution to the open
+    asymptotic formula conjecture of Erdos Problem #142 itself.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -181,15 +158,25 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "TenFrontiers.Palomar.fourier_free_l2_density_increment"
+    - declaration: "TenFrontiers.Palomar.sabatini_lemma_2_1_subgroup_density"
       file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.varnavides_density_3_5_quadratic"
+    - declaration: "TenFrontiers.Palomar.sabatini_class2_baer_abelian_transfer"
       file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TenFrontiers.Palomar.csajbok_nagy_thm_1_2_all_m"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TenFrontiers.Palomar.karingula_lovett_thm_3_k4_maximal_slice_rank"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "TenFrontiers.Palomar.elsholtz_roth_thm_3_5_block_induction"
       file: "PalomarSolution.lean"
@@ -201,7 +188,7 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.karingula_lovett_thm_3_k4_maximal_slice_rank"
+    - declaration: "TenFrontiers.Palomar.exact_r3_50_51_and_plateau"
       file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -211,35 +198,10 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]
       comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.exact_block12_container_I3_all_N"
+    - declaration: "TenFrontiers.Palomar.varnavides_density_3_5_quadratic"
       file: "PalomarSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.lu_2026_round9_spectral_dominance"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.sabatini_lemma_2_1_subgroup_density"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.sabatini_class2_baer_abelian_transfer"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.exact_r3_50_51_and_plateau"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "comparator.json"
-    - declaration: "TenFrontiers.Palomar.csajbok_nagy_thm_1_2_all_m"
-      file: "PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "TenFrontiers.Palomar.biased_kap_maker_first_breaker_wins"
       file: "PalomarSolution.lean"
@@ -250,26 +212,22 @@ status:
 fidelity:
   divergences: >-
     (1) For Elsholtz-Roth (2611.40206), the formalization proves the discrete resolution-4Q block
-    induction (Theorem 3.5) and the exact cardinality 10,522 / 64,000 of T_3(1/8, 2/5) on (Z/40Z)^3
-    beating EHPS and 555tery, rather than the continuous [0,1)^d Lebesgue measure or real-analytic
-    asymptotic constant C < 2.60685.
-    (2) For ZeHua Lu (2611.30110), the formalization certifies the exact integer 2x2 spectral
-    dominance of Round-9 matrices P_0, P_1, P_2 against J and the exact 1000th-power integer
-    inequality (A.6), rather than constructing real eigenvalues or re-verifying the preceding
-    combinatorial transfer-matrix construction of the 10-round cap-set recursion.
-    (3) For Karingula-Lovett (2609.27044), Theorem 3 is formalized for k = 4 over every field and
-    finite abelian group; general k >= 5 uses higher-order tensors and is outside this release.
-    (4) For Mark Lewko (2605.19310), the formalization provides the exact integer L^2 variance
-    density-increment step and Varnavides' 3/5-density quadratic 3-AP theorem, not the full
-    iterative Roth density-decrement bound r_3(N) <= N / (log log N)^{1/11}.
-    (5) For Sabatini (2611.14464), Lemma 2.1 and Lemmas 3.2-3.3 (Baer abelian structure on
-    H^2 Z(H) preserving k-AP-freeness for all k) are formalized directly via abstract GroupOps /
-    Class2Group structures and Quotient without Mathlib's Group typeclass hierarchy.
+    induction (Theorem 3.5) and the discrete 3D block T_3(1/8, 2/5) on (Z/40Z)^3 (exact grid count
+    10,522 / 64,000, verified equivalent to T3Block via inT3Bool_iff, beating (7/24)^3 and
+    (73/250)^3). Continuous [0,1)^d Lebesgue volumes, the infinite tower limit r_inf, and the
+    real-analytic asymptotic constant C < 2.60685 are outside this discrete formalization.
+    (2) For Karingula-Lovett (2609.27044), Theorem 3 is formalized for k = 4 over every field and
+    every finite abelian group; higher k >= 5 tensors are outside this release.
+    (3) For Varnavides (1959), the compared theorem establishes the explicit quantitative lower
+    bound at density >= 3/5 (using kernel-verified r_3(8) = 4, yielding Omega(N^2) non-trivial
+    3-APs for all N >= 300) rather than arbitrary epsilon > 0 via Roth's theorem.
+    (4) For Sabatini (2611.14464), Lemma 2.1 and Lemmas 3.2-3.3 are formalized directly via
+    self-contained GroupOps, FinGroup, and Class2Group structures without Mathlib's Group hierarchy.
 
 automation:
   methods:
     - method: "manual"
-      prompting_notes: "Alexander Stephen Donahue directed theorem selection across the ten external Erdős #142 frontiers, source verification, statement fidelity scoping, and verification acceptance criteria."
+      prompting_notes: "Alexander Stephen Donahue directed theorem selection across additive combinatorics frontiers, primary-source verification, statement fidelity scoping, and verification acceptance criteria."
     - method: "agent"
       models:
         - "Gemini"
@@ -282,7 +240,7 @@ review:
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 13 compared declarations in PalomarSolution.lean audit
+    Not externally peer-reviewed. All 10 compared declarations in PalomarSolution.lean audit
     strictly within [propext, Classical.choice, Quot.sound] (0 sorry, 0 custom axioms) and pass
     independent kernel replay via leanchecker, leanchecker-paranoid, lake check --paranoid, and
     lake comparator --paranoid.

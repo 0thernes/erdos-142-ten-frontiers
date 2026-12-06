@@ -94,7 +94,10 @@ theorem nonvac_area4_counting_containers :
 theorem nonvac_area5_caps_and_lu :
     TenFrontiers.CapSetTransfer.capF3_3.length = 9 ∧
     TenFrontiers.CapSetTransfer.capF3_4.length = 20 ∧
-    0 < luP0.a ∧ 0 < luP1.a ∧ 0 < luP2.a ∧ luS < luJ := by
+    0 < TenFrontiers.CapSetTransfer.luP0.a ∧
+    0 < TenFrontiers.CapSetTransfer.luP1.a ∧
+    0 < TenFrontiers.CapSetTransfer.luP2.a ∧
+    TenFrontiers.CapSetTransfer.luS < TenFrontiers.CapSetTransfer.luJ := by
   decide
 
 /-- Area 6: Non-vacuous finite group `ℤ/2ℤ` inhabiting both `FinGroup` and `Class2Group`! -/
