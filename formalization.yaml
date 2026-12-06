@@ -4,7 +4,7 @@ version: "v0.4"
 release_version: "1.0.0"
 
 project:
-  name: "Progression-Free Sets Across Additive Combinatorics: Zero-Mathlib Lean 4 Formalization of Sabatini (2026), Csajbók–Nagy (2026), Karingula–Lovett (2026), Elsholtz–Roth Discrete Block Induction (2026), Exact Roth Numbers r_3(50)=16 and r_3(51)=17, Integer l_{2m}-Spheres, Varnavides 3-AP Counting, and Biased k-AP Maker–Breaker Games"
+  name: "Progression-Free Sets in Zero-Mathlib Lean 4: Sabatini, Csajbók–Nagy, Karingula–Lovett, Elsholtz–Roth, Exact r_3(50–51), l_{2m}-Spheres, Varnavides, and Biased k-AP Games"
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization of ten self-contained theorems on progression-free sets
     and arithmetic progressions in an isolated, zero-import 206-line PalomarChallenge.lean /
