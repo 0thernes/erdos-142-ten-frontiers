@@ -9,6 +9,7 @@ Six theorems formalizing core results from four 2026 preprints on progression-fr
 3.   Csajbók & Nagy (arXiv:2606.30186v1): Theorem 1.2 complete 3-AP-free sets in ℤ_m of size < 2√m for all m ≥ 1.
 4.   Karingula & Lovett (arXiv:2609.27044v1): Theorem 3 (k = 4) exact maximal slice rank sr(S) = |G| over every field.
 5–6. Elsholtz & Roth (arXiv:2611.40206v1): Theorem 3.5 discrete resolution-4Q block induction & Prop. 4.5 3D block T₃(1/8, 2/5).
+All six theorem declarations below end in intentional `by sorry` proof placeholders (zero `sorry` in definitions) discharged by the six compared Solution proofs in `PalomarSolution.lean`.
 -/
 
 namespace TenFrontiers.Palomar

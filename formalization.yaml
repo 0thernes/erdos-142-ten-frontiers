@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: "v0.4"
-release_version: "1.0.0"
+release_version: "1.0.1"
 
 project:
   name: "Four 2026 Additive Combinatorics Theorems in Zero-Mathlib Lean 4: Sabatini Class-2 Baer Transfer, Csajbók–Nagy Cyclic 3-AP Saturation, Karingula–Lovett 4-AP Slice Rank, and Elsholtz–Roth Discrete Block Induction"
   description: >-
     Zero-Mathlib Lean 4.35.0 formalization of six theorems across four 2026 preprints on
-    progression-free sets, exposed on an isolated zero-import 163-line PalomarChallenge.lean /
-    PalomarSolution.lean contract (audited strictly within [propext, Classical.choice, Quot.sound],
-    with zero sorry, zero admit, zero native_decide, and zero custom axioms; both Sabatini
-    theorems are strictly constructive in [propext, Quot.sound] with zero Classical.choice):
+    progression-free sets, structured as an isolated zero-import 164-line PalomarChallenge.lean
+    statement file (whose six theorem declarations use six deliberate by sorry proof placeholders,
+    with zero sorry in definitions) paired with PalomarSolution.lean. All six compared Solution
+    proofs in PalomarSolution.lean discharge those statements with zero sorry, zero admit, zero
+    native_decide, and zero custom axioms, auditing strictly within [propext, Classical.choice,
+    Quot.sound] (with both Sabatini Solution proofs strictly constructive in [propext, Quot.sound],
+    zero Classical.choice):
     (1) Sabatini (2026, arXiv:2611.14464v1) Lemma 2.1: for any finite group G, duplicate-free
     subset H of G (in particular any subgroup H <= G), and right k-progression-free subset A of G
     (forbidding k pairwise distinct elements a, a*d, ..., a*d^(k-1)), if every k-progression-free
@@ -118,14 +121,16 @@ sources:
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 verification of all 6 compared declarations in the
-    zero-import PalomarChallenge.lean / PalomarSolution.lean contract strictly within
-    [propext, Classical.choice, Quot.sound] (0 sorry, 0 admit, 0 native_decide, 0 custom axioms;
-    both Sabatini theorems strictly constructive in [propext, Quot.sound]). The broader repository
-    also builds and audits 211 declarations across 9 modules in TenFrontiers/, PalomarSolution.lean,
-    and NonVacuity.lean, plus 10 negative falsification tests in Falsify/. This repository formalizes
-    the six stated 2026 theorems; it does not claim a solution to the open asymptotic conjecture
-    of Erdos Problem #142.
+    Complete zero-Mathlib Lean 4.35.0 verification of all 6 compared Solution proofs in
+    PalomarSolution.lean discharging the six deliberate by sorry proof placeholders in the
+    zero-import PalomarChallenge.lean statement file (zero sorry in definitions; all six compared
+    Solution proofs use zero sorry, zero admit, zero native_decide, and zero custom axioms,
+    auditing strictly within [propext, Classical.choice, Quot.sound], with both Sabatini Solution
+    proofs strictly constructive in [propext, Quot.sound]). The repository also includes companion
+    modules in TenFrontiers/ and NonVacuity.lean (211 total proof declarations audited in
+    VerifyAxioms.lean) plus 10 negative falsification tests in Falsify/, outside comparator.json.
+    This repository formalizes the six stated 2026 theorems; it does not claim a solution to the
+    open asymptotic conjecture of Erdos Problem #142.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -198,7 +203,8 @@ review:
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 6 compared declarations in PalomarSolution.lean audit
-    strictly within [propext, Classical.choice, Quot.sound] (0 sorry, 0 custom axioms) and pass
+    Not externally peer-reviewed. All 6 compared Solution proofs in PalomarSolution.lean discharge
+    the six deliberate by sorry proof placeholders in PalomarChallenge.lean with zero sorry and
+    zero custom axioms, audit strictly within [propext, Classical.choice, Quot.sound], and pass
     independent kernel replay via leanchecker, leanchecker-paranoid, lake check --paranoid, and
     lake comparator --paranoid.
