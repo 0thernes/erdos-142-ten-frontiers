@@ -220,16 +220,8 @@
 'TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'TenFrontiers.Palomar.exact_r3_50_51_and_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TenFrontiers.Palomar.l2m_sphere_avoid_2m1_ap' depends on axioms: [propext, Quot.sound]
-'TenFrontiers.Palomar.varnavides_density_3_5_quadratic' depends on axioms: [propext, Quot.sound]
-'TenFrontiers.Palomar.biased_kap_maker_first_breaker_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TenFrontiers.NonVacuity.nonvac_area1_l2_and_varnavides' does not depend on any axioms
-'TenFrontiers.NonVacuity.nonvac_area2_elsholtz_roth' does not depend on any axioms
-'TenFrontiers.NonVacuity.nonvac_area3_slice_rank_and_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TenFrontiers.NonVacuity.nonvac_area4_counting_containers' depends on axioms: [propext, Quot.sound]
-'TenFrontiers.NonVacuity.nonvac_area5_caps_and_lu' does not depend on any axioms
-'TenFrontiers.NonVacuity.nonvac_area6_sabatini' depends on axioms: [propext, Quot.sound]
-'TenFrontiers.NonVacuity.nonvac_area7_exact_r3' does not depend on any axioms
-'TenFrontiers.NonVacuity.nonvac_area8_csajbok_nagy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TenFrontiers.NonVacuity.nonvac_area9_biased_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_sabatini' depends on axioms: [propext, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_csajbok_nagy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_karingula_lovett' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenFrontiers.NonVacuity.nonvac_elsholtz_roth' does not depend on any axioms
+'TenFrontiers.NonVacuity.nonvac_companions' depends on axioms: [propext, Quot.sound]

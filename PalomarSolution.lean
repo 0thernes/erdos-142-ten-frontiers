@@ -1,56 +1,50 @@
 module
 
-import TenFrontiers
+import TenFrontiers.SabatiniBaerTransfer
+import TenFrontiers.CsajbokNagySaturation
+import TenFrontiers.RankinSphereAndSliceObstruction
+import TenFrontiers.ElsholtzRothTower
 
 @[expose] public section
 
 /-!
-# Palomar Solution Surface — Progression-Free Sets & Erdős #142 Frontiers (Zero-Mathlib Lean 4.35.0)
-Zero-`sorry` proofs of all 10 flagship theorems specified in `PalomarChallenge.lean`, backed by `TenFrontiers.*`.
+# Palomar Solution Surface — Four 2026 Additive Combinatorics Frontier Formalizations (Zero-Mathlib Lean 4.35.0)
+Zero-`sorry` proofs of all 6 theorems specified in `PalomarChallenge.lean`.
 -/
 
 namespace TenFrontiers.Palomar
 
-/-! ### 1. Varnavides 3-AP Counting on `{0, ..., N - 1}` -/
-def sumNat (n : Nat) (f : Nat → Nat) : Nat :=
-  match n with | 0 => 0 | k + 1 => sumNat k f + f k
-def cardOn (N : Nat) (A : Nat → Bool) : Nat := sumNat N (fun x => if A x then 1 else 0)
-def count3APs (N : Nat) (A : Nat → Bool) : Nat :=
-  sumNat N (fun d0 => let d := d0 + 1
-    sumNat N (fun x => if x + 2 * d < N && A x && A (x + d) && A (x + 2 * d) then 1 else 0))
+/-! ### 1. Sabatini (2026): Non-Abelian `k`-APs & Class-2 Nilpotent Baer Transfer -/
+structure GroupOps (G : Type) where
+  one : G
+  mul : G → G → G
+  inv : G → G
+  mul_assoc : ∀ a b c : G, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a : G, mul one a = a
+  mul_one : ∀ a : G, mul a one = a
+  inv_mul_cancel : ∀ a : G, mul (inv a) a = one
+  mul_inv_cancel : ∀ a : G, mul a (inv a) = one
+def gPow {G : Type} (gr : GroupOps G) (x : G) : Nat → G
+  | 0 => gr.one | n + 1 => gr.mul (gPow gr x n) x
+def IsKAPFreeGrp {G : Type} (gr : GroupOps G) (k : Nat) (A : G → Prop) : Prop :=
+  ¬ ∃ a d : G, (∀ i, i < k → A (gr.mul a (gPow gr d i))) ∧
+    (∀ i j, i < k → j < k → i ≠ j → gr.mul a (gPow gr d i) ≠ gr.mul a (gPow gr d j))
+structure FinGroup (G : Type) [DecidableEq G] extends GroupOps G where
+  elems : List G
+  nodup : elems.Nodup
+  complete : ∀ x : G, x ∈ elems
+structure Class2Group (H : Type) extends GroupOps H where
+  comm_central : ∀ a b x : H,
+    mul (mul (mul (inv a) (inv b)) (mul a b)) x = mul x (mul (mul (inv a) (inv b)) (mul a b))
 
-/-! ### 2. Elsholtz–Roth Discrete Block Induction & 3D Block `T₃(1/8, 2/5)` -/
-def addMod (Q a b : Nat) : Nat := (a + b) % (4 * Q)
-def prodAdd {α : Type} (Q : Nat) (add : α → α → α) : (α × Nat) → (α × Nat) → (α × Nat)
-  | (a₁, t₁), (a₂, t₂) => (add a₁ a₂, addMod Q t₁ t₂)
-def NonMidpointReducible {α : Type} (add : α → α → α) (S : α → Prop) : Prop :=
-  ∀ T : List α, T ≠ [] → (∀ x, x ∈ T → S x) →
-    ∃ y, y ∈ T ∧ ∀ x, x ∈ T → ∀ z, z ∈ T → x ≠ z → add x z ≠ add y y
-structure IsBlock {α : Type} (Q : Nat) (add : α → α → α) (B : α → Nat → Prop) : Prop where
-  level_lt : ∀ x t, B x t → t < 3 * Q
-  no_wrap : ∀ x tx y ty z tz, B x tx → B y ty → B z tz → tx + tz = 2 * ty + 4 * Q → add x z ≠ add y y
-  slices_red : ∀ t, t < 3 * Q → NonMidpointReducible add (fun x => B x t)
-def BPlus {α : Type} (Q : Nat) (B : α → Nat → Prop) (F : α → Prop) (β : Nat) : (α × Nat) → Nat → Prop
-  | (x', t), w =>
-    (Q ≤ w ∧ w < 3 * Q ∧ B x' t ∧ w + β ≤ t + 2 * Q) ∨
-    (w < Q ∧ t < 4 * Q ∧ let τ := t % (2 * Q)
-      w + β ≤ τ + Q ∧ τ < w + β ∧ (if τ < Q then B x' τ else F x'))
-def F1 (Q u : Nat) : Prop := u < 4 * Q ∧ u % (2 * Q) < Q
-def EBlock (Q γ u s : Nat) : Prop :=
-  (s < Q ∧ u < 4 * Q ∧ u % (2 * Q) < Q ∧ u % (2 * Q) + γ < s + 2 * Q) ∨
-  (Q ≤ s ∧ s < 3 * Q ∧ s ≤ u + γ ∧ u < 2 * Q)
-def T3Block (Q β γ : Nat) : (Nat × Nat) → Nat → Prop := BPlus Q (EBlock Q γ) (F1 Q) β
-def inEBool (Q γ u s : Nat) : Bool :=
-  (s < Q && u < 4 * Q && u % (2 * Q) < Q && u % (2 * Q) + γ < s + 2 * Q) ||
-  (Q ≤ s && s < 3 * Q && s ≤ u + γ && u < 2 * Q)
-def inT3Bool (Q β γ u s w : Nat) : Bool :=
-  (Q ≤ w && w < 3 * Q && inEBool Q γ u s && w + β ≤ s + 2 * Q) ||
-  (w < Q && s < 4 * Q && let τ := s % (2 * Q)
-    w + β ≤ τ + Q && τ < w + β && (if τ < Q then inEBool Q γ u τ else u < 4 * Q && u % (2 * Q) < Q))
-def countRangeBool (n : Nat) (p : Nat → Bool) : Nat :=
-  match n with | 0 => 0 | k + 1 => countRangeBool k p + if p k then 1 else 0
+/-! ### 2. Csajbók & Nagy (2026): Complete 3-AP-Free Subsets of `ℤ/mℤ` -/
+def Complete3APFreeZm (m : Nat) (A : List Nat) : Prop :=
+  (A.Nodup ∧ (∀ x, x ∈ A → x < m) ∧
+    ∀ x, x ∈ A → ∀ y, y ∈ A → ∀ z, z ∈ A → x ≠ y → y ≠ z → x ≠ z → (x + z) % m ≠ (2 * y) % m) ∧
+  ∀ w, w < m → w ∉ A →
+    ∃ a, a ∈ A ∧ ∃ b, b ∈ A ∧ a ≠ b ∧ ((a + w) % m = (2 * b) % m ∨ (a + b) % m = (2 * w) % m)
 
-/-! ### 3. Karingula–Lovett 4-AP Tensor Slice Rank & Behrend–Rankin `ℓ_{2m}`-Spheres -/
+/-! ### 3. Karingula & Lovett (2026): 4-AP Tensor Slice Rank Over Every Field -/
 structure FieldOps (F : Type) [DecidableEq F] where
   zero : F
   one : F
@@ -100,70 +94,41 @@ def HasSliceRankAtMost {G F : Type} [DecidableEq F] (K : FieldOps F)
     (S : G → G → G → G → F) (R : Nat) : Prop :=
   ∃ slices : List (FourSlice G F), slices.length ≤ R ∧
     ∀ x₁ x₂ x₃ x₄ : G, S x₁ x₂ x₃ x₄ = fsum K slices (fun s => evalSlice K s x₁ x₂ x₃ x₄)
-def intSum (d : Nat) (f : Nat → Int) : Int :=
-  match d with | 0 => 0 | k + 1 => intSum k f + f k
 
-/-! ### 4. Sabatini Non-Abelian `k`-AP Density & Class-2 Nilpotent Baer Trick -/
-structure GroupOps (G : Type) where
-  one : G
-  mul : G → G → G
-  inv : G → G
-  mul_assoc : ∀ a b c : G, mul (mul a b) c = mul a (mul b c)
-  one_mul : ∀ a : G, mul one a = a
-  mul_one : ∀ a : G, mul a one = a
-  inv_mul_cancel : ∀ a : G, mul (inv a) a = one
-  mul_inv_cancel : ∀ a : G, mul a (inv a) = one
-def gPow {G : Type} (gr : GroupOps G) (x : G) : Nat → G
-  | 0 => gr.one | n + 1 => gr.mul (gPow gr x n) x
-def IsKAPFreeGrp {G : Type} (gr : GroupOps G) (k : Nat) (A : G → Prop) : Prop :=
-  ¬ ∃ a d : G, (∀ i, i < k → A (gr.mul a (gPow gr d i))) ∧
-    (∀ i j, i < k → j < k → i ≠ j → gr.mul a (gPow gr d i) ≠ gr.mul a (gPow gr d j))
-structure FinGroup (G : Type) [DecidableEq G] extends GroupOps G where
-  elems : List G
-  nodup : elems.Nodup
-  complete : ∀ x : G, x ∈ elems
-structure Class2Group (H : Type) extends GroupOps H where
-  comm_central : ∀ a b x : H,
-    mul (mul (mul (inv a) (inv b)) (mul a b)) x = mul x (mul (mul (inv a) (inv b)) (mul a b))
+/-! ### 4. Elsholtz & Roth (2026): Discrete Block Induction & 3D Block `T₃(1/8, 2/5)` -/
+def sumNat (n : Nat) (f : Nat → Nat) : Nat :=
+  match n with | 0 => 0 | k + 1 => sumNat k f + f k
+def countRangeBool (n : Nat) (p : Nat → Bool) : Nat :=
+  match n with | 0 => 0 | k + 1 => countRangeBool k p + if p k then 1 else 0
+def addMod (Q a b : Nat) : Nat := (a + b) % (4 * Q)
+def prodAdd {α : Type} (Q : Nat) (add : α → α → α) : (α × Nat) → (α × Nat) → (α × Nat)
+  | (a₁, t₁), (a₂, t₂) => (add a₁ a₂, addMod Q t₁ t₂)
+def NonMidpointReducible {α : Type} (add : α → α → α) (S : α → Prop) : Prop :=
+  ∀ T : List α, T ≠ [] → (∀ x, x ∈ T → S x) →
+    ∃ y, y ∈ T ∧ ∀ x, x ∈ T → ∀ z, z ∈ T → x ≠ z → add x z ≠ add y y
+structure IsBlock {α : Type} (Q : Nat) (add : α → α → α) (B : α → Nat → Prop) : Prop where
+  level_lt : ∀ x t, B x t → t < 3 * Q
+  no_wrap : ∀ x tx y ty z tz, B x tx → B y ty → B z tz → tx + tz = 2 * ty + 4 * Q → add x z ≠ add y y
+  slices_red : ∀ t, t < 3 * Q → NonMidpointReducible add (fun x => B x t)
+def BPlus {α : Type} (Q : Nat) (B : α → Nat → Prop) (F : α → Prop) (β : Nat) : (α × Nat) → Nat → Prop
+  | (x', t), w =>
+    (Q ≤ w ∧ w < 3 * Q ∧ B x' t ∧ w + β ≤ t + 2 * Q) ∨
+    (w < Q ∧ t < 4 * Q ∧ let τ := t % (2 * Q)
+      w + β ≤ τ + Q ∧ τ < w + β ∧ (if τ < Q then B x' τ else F x'))
+def F1 (Q u : Nat) : Prop := u < 4 * Q ∧ u % (2 * Q) < Q
+def EBlock (Q γ u s : Nat) : Prop :=
+  (s < Q ∧ u < 4 * Q ∧ u % (2 * Q) < Q ∧ u % (2 * Q) + γ < s + 2 * Q) ∨
+  (Q ≤ s ∧ s < 3 * Q ∧ s ≤ u + γ ∧ u < 2 * Q)
+def T3Block (Q β γ : Nat) : (Nat × Nat) → Nat → Prop := BPlus Q (EBlock Q γ) (F1 Q) β
+def inEBool (Q γ u s : Nat) : Bool :=
+  (s < Q && u < 4 * Q && u % (2 * Q) < Q && u % (2 * Q) + γ < s + 2 * Q) ||
+  (Q ≤ s && s < 3 * Q && s ≤ u + γ && u < 2 * Q)
+def inT3Bool (Q β γ u s w : Nat) : Bool :=
+  (Q ≤ w && w < 3 * Q && inEBool Q γ u s && w + β ≤ s + 2 * Q) ||
+  (w < Q && s < 4 * Q && let τ := s % (2 * Q)
+    w + β ≤ τ + Q && τ < w + β && (if τ < Q then inEBool Q γ u τ else u < 4 * Q && u % (2 * Q) < Q))
 
-/-! ### 5. Exact Roth Numbers `r_3(N)`, Modular 3-AP Saturation (`ℤ_m`), & Biased `(1:q)` Games -/
-def Is3APFree (N : Nat) (A : List Nat) : Prop :=
-  A.Nodup ∧ (∀ x ∈ A, x < N) ∧ ∀ a d : Nat, 0 < d → a ∈ A → a + d ∈ A → a + 2 * d ∉ A
-def IsExactR3 (N B : Nat) : Prop :=
-  (∀ A : List Nat, Is3APFree N A → A.length ≤ B) ∧ ∃ W : List Nat, Is3APFree N W ∧ W.length = B
-def Complete3APFreeZm (m : Nat) (A : List Nat) : Prop :=
-  (A.Nodup ∧ (∀ x, x ∈ A → x < m) ∧
-    ∀ x, x ∈ A → ∀ y, y ∈ A → ∀ z, z ∈ A → x ≠ y → y ≠ z → x ≠ z → (x + z) % m ≠ (2 * y) % m) ∧
-  ∀ w, w < m → w ∉ A →
-    ∃ a, a ∈ A ∧ ∃ b, b ∈ A ∧ a ≠ b ∧ ((a + w) % m = (2 * b) % m ∨ (a + b) % m = (2 * w) % m)
-def breakerSteps (H : List (List Nat)) : List Nat → List (List Nat)
-  | [] => H | v :: vs => breakerSteps (H.filter (fun e => !(e.elem v))) vs
-def makerStep (H : List (List Nat)) (x : Nat) : List (List Nat) := H.map (fun e => e.filter (· != x))
-inductive BreakerWinsBiased (q : Nat) : List Nat → List (List Nat) → Bool → Prop where
-  | empty_board (H : List (List Nat)) (turn : Bool) (hwin : ∀ e, e ∈ H → e ≠ []) :
-      BreakerWinsBiased q [] H turn
-  | breaker_move (board : List Nat) (H : List (List Nat)) (ys rem : List Nat)
-      (hwin : ∀ e, e ∈ H → e ≠ []) (hys_nd : ys.Nodup)
-      (hys_sub : ∀ y, y ∈ ys → y ∈ board) (hrem_sub : ∀ x, x ∈ rem → x ∈ board)
-      (hdisj : ∀ y, y ∈ ys → y ∉ rem) (hcover : ∀ x, x ∈ board → x ∈ ys ∨ x ∈ rem)
-      (hys_len : ys.length = min q board.length) (hrem_len : rem.length + ys.length = board.length)
-      (hnext : BreakerWinsBiased q rem (breakerSteps H ys) false) :
-      BreakerWinsBiased q board H true
-  | maker_move (board : List Nat) (H : List (List Nat)) (hwin : ∀ e, e ∈ H → e ≠ [])
-      (hnext : ∀ x, x ∈ board → BreakerWinsBiased q (board.filter (· != x)) (makerStep H x) true) :
-      BreakerWinsBiased q board H false
-def allKAPs (N k : Nat) : List (List Nat) :=
-  (List.range N).flatMap (fun d0 => let d := d0 + 1
-    let cnt := if (k - 1) * d < N then N - (k - 1) * d else 0
-    (List.range cnt).map (fun a => (List.range k).map (fun i => a + i * d)))
-
-/-! ## Private Functorial Bridges to `TenFrontiers.*` -/
-
-private theorem sumNat_eq_di (n : Nat) (f : Nat → Nat) :
-    sumNat n f = TenFrontiers.DensityIncrement.sumNat n f := by
-  induction n with
-  | zero => rfl
-  | succ k ih => simp only [sumNat, TenFrontiers.DensityIncrement.sumNat, ih]
+/-! ## Private Functorial Bridges -/
 
 private theorem sumNat_eq_er (n : Nat) (f : Nat → Nat) :
     sumNat n f = TenFrontiers.ElsholtzRoth.sumRangeNat n f := by
@@ -176,24 +141,6 @@ private theorem countRangeBool_eq_er (n : Nat) (p : Nat → Bool) :
   induction n with
   | zero => rfl
   | succ k ih => simp only [countRangeBool, TenFrontiers.ElsholtzRoth.countRangeBool, ih]
-
-private theorem cardOn_eq_di (N : Nat) (A : Nat → Bool) :
-    cardOn N A = TenFrontiers.DensityIncrement.cardOn N A :=
-  sumNat_eq_di N _
-
-private theorem count3APs_eq_di (N : Nat) (A : Nat → Bool) :
-    count3APs N A = TenFrontiers.DensityIncrement.count3APs N A := by
-  unfold count3APs TenFrontiers.DensityIncrement.count3APs
-  rw [sumNat_eq_di]
-  apply TenFrontiers.DensityIncrement.sumNat_congr
-  intro d0 _
-  exact sumNat_eq_di N _
-
-private theorem intSum_eq_rs (d : Nat) (f : Nat → Int) :
-    intSum d f = TenFrontiers.RankinAndSlice.intSum d f := by
-  induction d with
-  | zero => rfl
-  | succ k ih => simp only [intSum, TenFrontiers.RankinAndSlice.intSum, ih]
 
 private def toCoreFieldOps {F : Type} [DecidableEq F] (K : FieldOps F) :
     TenFrontiers.RankinAndSlice.FieldOps F :=
@@ -221,6 +168,40 @@ private theorem fsum_map_slice {G F : Type} [DecidableEq F] (K : FieldOps F)
     simp only [fsum, List.map, TenFrontiers.RankinAndSlice.FieldOps.fsum, ih]
     cases s <;> rfl
 
+private theorem fsum_zero_of_all {F α : Type} [DecidableEq F] (K : FieldOps F)
+    (l : List α) (f : α → F) (h : ∀ x ∈ l, f x = K.zero) : fsum K l f = K.zero := by
+  induction l with
+  | nil => rfl
+  | cons a xs ih =>
+    simp only [fsum, h a (List.Mem.head xs), K.zero_add]
+    exact ih (fun x hx => h x (List.Mem.tail a hx))
+
+private theorem fsum_indicator_eq {G F : Type} [DecidableEq G] [DecidableEq F]
+    (K : FieldOps F) (l : List G) (hnd : l.Nodup) (x : G) (hx : x ∈ l) (v : F) :
+    fsum K l (fun g => K.mul (if x = g then K.one else K.zero) v) = v := by
+  have hzero_mul : ∀ b : F, K.mul K.zero b = K.zero := fun b =>
+    (toCoreFieldOps K).zero_mul b
+  have hadd_zero : ∀ a : F, K.add a K.zero = a := fun a =>
+    (toCoreFieldOps K).add_zero a
+  induction l with
+  | nil => cases hx
+  | cons a xs ih =>
+    have ⟨ha_not, hxs_nd⟩ := List.nodup_cons.1 hnd
+    simp only [fsum]
+    cases hx with
+    | head =>
+      simp only [↓reduceIte, K.one_mul]
+      have hrest : fsum K xs (fun g => K.mul (if x = g then K.one else K.zero) v) = K.zero :=
+        fsum_zero_of_all K xs _ (fun g hg => by
+          have hne : x ≠ g := fun h => ha_not (h ▸ hg)
+          simp only [hne, ↓reduceIte]
+          exact hzero_mul v)
+      rw [hrest, hadd_zero]
+    | tail _ htl =>
+      have hne : x ≠ a := fun h => ha_not (h ▸ htl)
+      simp only [hne, ↓reduceIte, hzero_mul, K.zero_add]
+      exact ih hxs_nd htl
+
 private def toCoreGroupOps {G : Type} (gr : GroupOps G) : TenFrontiers.Sabatini.GroupOps G :=
   ⟨gr.one, gr.mul, gr.inv, gr.mul_assoc, gr.one_mul, gr.mul_one, gr.inv_mul_cancel, gr.mul_inv_cancel⟩
 
@@ -240,24 +221,7 @@ private theorem gPow_ofCore {G : Type} (gr : TenFrontiers.Sabatini.GroupOps G) (
     rw [gPow_ofCore gr x n]
     rfl
 
-private theorem breakerSteps_eq_bg (H : List (List Nat)) (ys : List Nat) :
-    breakerSteps H ys = TenFrontiers.BiasedMakerBreaker.breakerSteps H ys := by
-  induction ys generalizing H with
-  | nil => rfl
-  | cons v vs ih => exact ih _
-
-private theorem ofCoreBreakerWins {q : Nat} {board : List Nat} {H : List (List Nat)} {turn : Bool}
-    (h : TenFrontiers.BiasedMakerBreaker.BreakerWinsBiased q board H turn) :
-    BreakerWinsBiased q board H turn := by
-  induction h with
-  | empty_board H turn hwin => exact .empty_board H turn hwin
-  | breaker_move board H ys rem hwin hys_nd hys_sub hrem_sub hdisj hcov hys_len hrem_len _ ih =>
-    exact .breaker_move board H ys rem hwin hys_nd hys_sub hrem_sub hdisj hcov hys_len hrem_len
-      (breakerSteps_eq_bg H ys ▸ ih)
-  | maker_move board H hwin _ ih =>
-    exact .maker_move board H hwin ih
-
-/-! ## The 10 Palomar Challenge Theorems (Proved!) -/
+/-! ## The 6 Palomar Challenge Theorems (Proved!) -/
 
 theorem sabatini_lemma_2_1_subgroup_density {G : Type} [DecidableEq G] (gr : FinGroup G) (k rH : Nat)
     (H A : List G) (hH_nd : H.Nodup) (hA_nd : A.Nodup) (hA_free : IsKAPFreeGrp gr.toGroupOps k (fun x => x ∈ A))
@@ -279,9 +243,10 @@ theorem sabatini_class2_baer_abelian_transfer {H : Type} (G : Class2Group H) :
     ∃ (Ab : Type) (grp : GroupOps Ab) (φ : Ab → H),
       (∀ x y, grp.mul x y = grp.mul y x) ∧ (∀ a b, φ a = φ b → a = b) ∧
       (∀ x : H, (∃ u z : H, (∀ y : H, G.mul z y = G.mul y z) ∧ G.mul (G.mul u u) z = x) ↔ ∃ a : Ab, φ a = x) ∧
+      ((∃ e : Ab, φ e = G.one) ∧ (∀ a b : Ab, ∃ c : Ab, φ c = G.mul (φ a) (φ b)) ∧ (∀ a : Ab, ∃ b : Ab, φ b = G.inv (φ a))) ∧
       (∀ k : Nat, ∀ S : Ab → Prop, IsKAPFreeGrp grp k S ↔ IsKAPFreeGrp G.toGroupOps k (fun y => ∃ a : Ab, φ a = y ∧ S a)) := by
   let G' : TenFrontiers.Sabatini.Class2Group H := ⟨toCoreGroupOps G.toGroupOps, G.comm_central⟩
-  refine ⟨G'.H0, ofCoreGroupOps G'.baerAbelianGroup, G'.eval, G'.oplus_comm, fun a b => G'.eval_inj, ?_, ?_⟩
+  refine ⟨G'.H0, ofCoreGroupOps G'.baerAbelianGroup, G'.eval, G'.oplus_comm, fun a b => G'.eval_inj, ?_, ?_, ?_⟩
   · intro x
     constructor
     · rintro ⟨u, z, hz, rfl⟩
@@ -289,6 +254,18 @@ theorem sabatini_class2_baer_abelian_transfer {H : Type} (G : Class2Group H) :
     · rintro ⟨a, rfl⟩
       refine Quotient.inductionOn a (fun r => ?_)
       exact ⟨r.u, r.z, r.hz, rfl⟩
+  · refine ⟨⟨G'.zeroH0, G'.eval_zeroH0⟩, ?_, ?_⟩
+    · intro a b
+      -- φ(a ⊕ b) * β(a,b) = φ(a) * φ(b), and β(a,b) ∈ Z(H) lies in H0!
+      have hev := G'.eval_oplus a b
+      have hbc := G'.beta_isCentral a b
+      refine ⟨G'.oplus (G'.oplus a b) (G'.centralToH0 (G'.beta a b) hbc), ?_⟩
+      rw [G'.eval_oplus, G'.eval_centralToH0, G'.beta_central_right _ _ hbc,
+          G'.toGroupOps.inv_one, G'.mul_one, hev, G'.mul_assoc,
+          G'.inv_mul_cancel, G'.mul_one]
+      rfl
+    · intro a
+      exact ⟨G'.negH0 a, G'.eval_negH0 a⟩
   · intro k S
     have hcore := G'.sabatini_baer_k_ap_free_iff k S
     have hL : IsKAPFreeGrp (ofCoreGroupOps G'.baerAbelianGroup) k S ↔ G'.baerAbelianGroup.IsKAPFree k S := by
@@ -314,14 +291,46 @@ theorem csajbok_nagy_thm_1_2_all_m (m : Nat) (hm : 1 ≤ m) :
 
 theorem karingula_lovett_thm_3_k4_maximal_slice_rank {G F : Type} [DecidableEq G] [DecidableEq F]
     (A : FinAbGroup G) (K : FieldOps F) (S : G → G → G → G → F)
-    (hFaithful : IsFaithful4APTensor A K S) {R : Nat} (hSR : HasSliceRankAtMost K S R) :
-    A.elems.length ≤ R := by
-  rcases hSR with ⟨slices, hlen, hrep⟩
-  have hSR' : TenFrontiers.RankinAndSlice.HasSliceRankAtMost (toCoreFieldOps K) S R :=
-    ⟨slices.map toCoreFourSlice, by rw [List.length_map]; exact hlen,
-     fun x₁ x₂ x₃ x₄ => by rw [hrep x₁ x₂ x₃ x₄, fsum_map_slice]⟩
-  exact TenFrontiers.RankinAndSlice.karingula_lovett_thm_3_k4_maximal_slice_rank
-    (toCoreFinAbGroup A) (toCoreFieldOps K) S hFaithful hSR'
+    (hFaithful : IsFaithful4APTensor A K S) :
+    HasSliceRankAtMost K S A.elems.length ∧
+    ∀ R : Nat, HasSliceRankAtMost K S R → A.elems.length ≤ R := by
+  constructor
+  · -- Upper bound sr(S) ≤ |G| via indicator slices along coordinate 1
+    let slices : List (FourSlice G F) :=
+      A.elems.map (fun g => FourSlice.dir0 (fun x₁ => if x₁ = g then K.one else K.zero)
+        (fun x₂ x₃ x₄ => S g x₂ x₃ x₄))
+    refine ⟨slices, by simp [slices], fun x₁ x₂ x₃ x₄ => ?_⟩
+    have hmap : fsum K slices (fun s => evalSlice K s x₁ x₂ x₃ x₄) =
+        fsum K A.elems (fun g => K.mul (if x₁ = g then K.one else K.zero) (S g x₂ x₃ x₄)) := by
+      dsimp only [slices]
+      generalize A.elems = L
+      induction L with
+      | nil => rfl
+      | cons g gs ih =>
+        simp only [List.map, fsum, ih]
+        rfl
+    rw [hmap]
+    -- Replace `S g` by `S x₁` using the indicator `x₁ = g`
+    have hcongr : ∀ L : List G,
+        fsum K L (fun g => K.mul (if x₁ = g then K.one else K.zero) (S g x₂ x₃ x₄)) =
+        fsum K L (fun g => K.mul (if x₁ = g then K.one else K.zero) (S x₁ x₂ x₃ x₄)) := by
+      have hzm : ∀ b : F, K.mul K.zero b = K.zero := fun b => (toCoreFieldOps K).zero_mul b
+      intro L
+      induction L with
+      | nil => rfl
+      | cons g gs ih =>
+        simp only [fsum, ih]
+        by_cases h : x₁ = g
+        · subst h; rfl
+        · simp only [h, ↓reduceIte, hzm]
+    rw [hcongr A.elems, fsum_indicator_eq K A.elems A.nodup x₁ (A.complete x₁)]
+  · intro R hSR
+    rcases hSR with ⟨slices, hlen, hrep⟩
+    have hSR' : TenFrontiers.RankinAndSlice.HasSliceRankAtMost (toCoreFieldOps K) S R :=
+      ⟨slices.map toCoreFourSlice, by rw [List.length_map]; exact hlen,
+       fun x₁ x₂ x₃ x₄ => by rw [hrep x₁ x₂ x₃ x₄, fsum_map_slice]⟩
+    exact TenFrontiers.RankinAndSlice.karingula_lovett_thm_3_k4_maximal_slice_rank
+      (toCoreFinAbGroup A) (toCoreFieldOps K) S hFaithful hSR'
 
 theorem elsholtz_roth_thm_3_5_block_induction {α : Type} {Q β : Nat} (hQ : 1 ≤ Q) (hβ : β ≤ Q)
     {add : α → α → α} {B : α → Nat → Prop} {F : α → Prop}
@@ -357,29 +366,5 @@ theorem elsholtz_roth_T3_beats_EHPS_and_555tery :
     simp only [hc]
   rw [hsum]
   exact h.2.1
-
-theorem exact_r3_50_51_and_plateau :
-    IsExactR3 50 16 ∧ IsExactR3 51 17 ∧ ∀ N : Nat, 41 ≤ N → N ≤ 50 → IsExactR3 N 16 :=
-  ⟨TenFrontiers.ExactR3.exact_r3_50,
-   TenFrontiers.ExactR3.exact_r3_51,
-   TenFrontiers.ExactR3.exact_r3_plateau_41_50⟩
-
-theorem l2m_sphere_avoid_2m1_ap (d m : Nat) (hm : 1 ≤ m) (R : Int) (a v : Nat → Int)
-    (hon : ∀ t : Nat, t ≤ 2 * m → intSum d (fun i => (a i + v i * (t : Int)) ^ (2 * m)) = R) :
-    ∀ i, i < d → v i = 0 := by
-  exact TenFrontiers.RankinAndSlice.l2m_sphere_avoid_2m1_ap d m hm R a v
-    (fun t ht => by rw [← intSum_eq_rs]; exact hon t ht)
-
-theorem varnavides_density_3_5_quadratic (N : Nat) (A : Nat → Bool)
-    (hdense : 3 * N ≤ 5 * cardOn N A) :
-    let Q := N / 300; 4 * (Q * N) ≤ 2560 * count3APs N A + 560 * (Q * Q) := by
-  rw [cardOn_eq_di] at hdense
-  rw [count3APs_eq_di]
-  exact TenFrontiers.DensityIncrement.varnavides_density_3_5_quadratic N A hdense
-
-theorem biased_kap_maker_first_breaker_wins (N k q : Nat) (hk : 3 ≤ k) (hq : 1 ≤ q)
-    (hcond : N * (N - 1) < 2 * (k - 1) * (q + 1) ^ (k - 1)) :
-    BreakerWinsBiased q (List.range N) (allKAPs N k) false :=
-  ofCoreBreakerWins (TenFrontiers.BiasedMakerBreaker.biased_kap_maker_first_breaker_wins N k q hk hq hcond)
 
 end TenFrontiers.Palomar

@@ -96,7 +96,7 @@ jobs:
                   if a not in allowed:
                       bad.append((name, a))
           print(f"Audited {len(entries)} declarations; disallowed axioms: {len(bad)}")
-          assert len(entries) >= 215, f"Unexpected declaration count: {len(entries)}"
+          assert len(entries) >= 205, f"Unexpected declaration count: {len(entries)}"
           if bad:
               for b in bad[:20]: print("BAD:", b)
               sys.exit(1)

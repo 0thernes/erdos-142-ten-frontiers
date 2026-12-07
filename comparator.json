@@ -7,11 +7,7 @@
     "TenFrontiers.Palomar.csajbok_nagy_thm_1_2_all_m",
     "TenFrontiers.Palomar.karingula_lovett_thm_3_k4_maximal_slice_rank",
     "TenFrontiers.Palomar.elsholtz_roth_thm_3_5_block_induction",
-    "TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery",
-    "TenFrontiers.Palomar.exact_r3_50_51_and_plateau",
-    "TenFrontiers.Palomar.l2m_sphere_avoid_2m1_ap",
-    "TenFrontiers.Palomar.varnavides_density_3_5_quadratic",
-    "TenFrontiers.Palomar.biased_kap_maker_first_breaker_wins"
+    "TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery"
   ],
   "definition_names": [],
   "permitted_axioms": [
