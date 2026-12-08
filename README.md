@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20(zero%20Mathlib)-brightgreen.svg)](lean-toolchain)
 
-A self-contained, **zero-Mathlib Lean 4.35.0** formalization of **six theorems from four 2026 preprints** on progression-free sets exposed on an isolated, zero-import `PalomarChallenge.lean` / `PalomarSolution.lean` contract, accompanied by five verified companion modules in `TenFrontiers/`.
+A self-contained, **zero-Mathlib Lean 4.35.0** formalization of **six theorems from four 2026 preprints** on progression-free sets exposed on an isolated, zero-import `PalomarChallenge.lean` / `PalomarSolution.lean` contract, accompanied by six verified companion modules in `TenFrontiers/`.
 
 > **Scope & Honesty Boundary:** This repository formalizes the six stated 2026 additive combinatorics theorems (plus companion modules outside `comparator.json`). It does **not** claim a solution to the open asymptotic conjecture of Erdős Problem #142. As required by the Palomar Comparator interface, `PalomarChallenge.lean` states the six theorem signatures using **six deliberate `by sorry` proof placeholders** (with zero `sorry` in definitions). All **six compared Solution proofs in `PalomarSolution.lean`** discharge those statements with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **zero custom axioms**, auditing strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]` (with both Sabatini Solution proofs strictly constructive in `[propext, Quot.sound]`, zero `Classical.choice`).
 
@@ -20,8 +20,8 @@ A self-contained, **zero-Mathlib Lean 4.35.0** formalization of **six theorems f
 
 ## Companion Verified Modules (`TenFrontiers/`, Outside `comparator.json`)
 
-The repository also includes five companion verified modules audited in `VerifyAxioms.lean` and `NonVacuity.lean` (excluded from `comparator.json` to keep the Palomar Challenge strictly focused on the four 2026 research theorems above):
-- `TenFrontiers/ExactR3Extension.lean` — independent Lean 4 kernel verification of exact Roth numbers `r_3(50) = 16`, `r_3(51) = 17`, and plateau `r_3(41..50) = 16` via a Reflection Half-Split SWAR engine (matching established small-Roth-number computations in OEIS A003002 and Gasarch–Glenn–Kruskal 2008).
+The repository also includes six companion verified modules audited in `VerifyAxioms.lean` and `NonVacuity.lean` (excluded from `comparator.json` to keep the Palomar Challenge strictly focused on the four 2026 research theorems above):
+- `TenFrontiers/ExactR3Extension.lean` — independent Lean 4 kernel verification of exact Roth numbers `r_3(50) = 16`, `r_3(51) = 17`, and plateau `r_3(41..50) = 16` via a Reflection Half-Split SWAR engine (kernel-checked; the headline theorems use `Classical.choice` per `AXIOMS.txt`; only `r_3(50)` and `r_3(51)` are proved here) (matching established small-Roth-number computations in OEIS A003002 and Gasarch–Glenn–Kruskal 2008).
 - `TenFrontiers/FourierFreeDensityIncrement.lean` — exact integer `L²` variance identity and pigeonhole increment (motivated by Mark Lewko `arXiv:2605.19310v1`) plus a fixed-density `3/5` Varnavides counting bound.
 - `TenFrontiers/RankinSphereAndSliceObstruction.lean` (Part II) — Behrend/Rankin integer `ℓ_{2m}`-sphere `(2m + 1)`-AP-freeness in `ℤ^d`.
 - `TenFrontiers/CountingContainers.lean` — submultiplicativity and exact block-12 upper bound `I_3(N) ≤ 705^(N/12) · 2^(N%12)` (`I_3(12) = 705 < 7^4`).

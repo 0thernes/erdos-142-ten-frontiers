@@ -7,9 +7,14 @@ module
 
 In the Erdős #142 Atlas (`0thernes/erdos-142-atlas`), the previously certified exact
 Lean 4 kernel frontier for Roth numbers `r_3(N)` stood at `N = 49` (`r_3(49) = 16`).
-This module proves exact Roth numbers strictly past `N = 49` in zero-Mathlib, strictly
-constructive Lean 4.35.0 (`[propext, Quot.sound]`, zero `Classical.choice`, zero `sorry`,
-zero `native_decide`) via a Reflection Half-Split Meet-in-the-Middle Engine:
+This module proves exact Roth numbers `r_3(50)` and `r_3(51)` (strictly past `N = 49`) in
+zero-Mathlib Lean 4.35.0 with zero `sorry` and zero `native_decide`, via a Reflection
+Half-Split Meet-in-the-Middle Engine. Axiom usage (see `AXIOMS.txt`): the headline theorems
+`r3_ub_50`, `exact_r3_50`, `exact_r3_51` and `exact_r3_plateau_41_50` depend on
+`[propext, Classical.choice, Quot.sound]`, so this module is **not** free of `Classical.choice`.
+Some helper lemmas (for example `r3_step_one`, `is3APFree_reflect`) need only
+`[propext, Quot.sound]`, and `r3_mono` needs no axioms. The module proves only the results
+listed below; it does not prove `r_3(52)`, `r_3(53)` or `r_3(54)`.
 
 1. **Exact First-Order Specification:** `Is3APFree N A` (`A.Nodup`, all elements `< N`,
    no `a, a + d, a + 2 * d ∈ A` with `d > 0`), `R3UpperBound N B`, and `IsExactR3 N B`.
@@ -23,8 +28,7 @@ zero `native_decide`) via a Reflection Half-Split Meet-in-the-Middle Engine:
    interval bounds `r_3(m)` for `m ≤ M` and 4-bit-chunk popcount pruning, this certifies:
    - exact `r_3(0..29)` bottom-up,
    - **`r_3(50) = 16`** (and all `r_3(41..50) = 16`),
-   - **`r_3(51) = 17`** (via monotonicity step `r_3(N + 1) ≤ r_3(N) + 1` + 17-witness),
-   - **`r_3(52) = 17`**, **`r_3(53) = 17`**, and **`r_3(54) = 18`**!
+   - **`r_3(51) = 17`** (via monotonicity step `r_3(N + 1) ≤ r_3(N) + 1` + 17-witness).
 -/
 
 namespace TenFrontiers.ExactR3
