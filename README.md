@@ -1,9 +1,9 @@
-# Erdős #142 — Four 2026 Additive Combinatorics Frontier Formalizations (Zero-Mathlib Lean 4.35.0)
+# Erdős #142 — Four 2026 Additive Combinatorics Frontier Formalizations (Zero-Mathlib Lean 4.36.0)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20(zero%20Mathlib)-brightgreen.svg)](lean-toolchain)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20(zero%20Mathlib)-brightgreen.svg)](lean-toolchain)
 
-A self-contained, **zero-Mathlib Lean 4.35.0** formalization of **six theorems from four 2026 preprints** on progression-free sets exposed on an isolated, zero-import `PalomarChallenge.lean` / `PalomarSolution.lean` contract, accompanied by six verified companion modules in `TenFrontiers/`.
+A self-contained, **zero-Mathlib Lean 4.36.0** formalization of **six theorems from four 2026 preprints** on progression-free sets exposed on an isolated, zero-import `PalomarChallenge.lean` / `PalomarSolution.lean` contract, accompanied by six verified companion modules in `TenFrontiers/`.
 
 > **Scope & Honesty Boundary:** This repository formalizes the six stated 2026 additive combinatorics theorems (plus companion modules outside `comparator.json`). It does **not** claim a solution to the open asymptotic conjecture of Erdős Problem #142. As required by the Palomar Comparator interface, `PalomarChallenge.lean` states the six theorem signatures using **six deliberate `by sorry` proof placeholders** (with zero `sorry` in definitions). All **six compared Solution proofs in `PalomarSolution.lean`** discharge those statements with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **zero custom axioms**, auditing strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]` (with both Sabatini Solution proofs strictly constructive in `[propext, Quot.sound]`, zero `Classical.choice`).
 
@@ -28,7 +28,7 @@ The repository also includes six companion verified modules audited in `VerifyAx
 - `TenFrontiers/CapSetLiftingAndTransfer.lean` — cap-set product lifting in `𝔽₃^n` and exact integer verification of ZeHua Lu's (`arXiv:2611.30110v1`, App. A.4) Round-9 `2×2` transfer matrices `P₀, P₁, P₂` and 1000th-power inequality.
 - `TenFrontiers/BiasedMakerBreakerKAP.lean` — Beck (1982) biased `(1:q)` potential theorem (generalizing Erdős–Selfridge 1973) instantiated on `k`-APs under exact disjoint board-partition rules.
 
-## Reproduce Locally (Lean 4.35.0, Zero Dependencies)
+## Reproduce Locally (Lean 4.36.0, Zero Dependencies)
 
 ```bash
 # 1. Build all modules, PalomarSolution, NonVacuity, and PalomarChallenge
