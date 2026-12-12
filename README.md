@@ -7,6 +7,10 @@ A self-contained, **zero-Mathlib Lean 4.36.0** formalization of **six theorems f
 
 > **Scope & Honesty Boundary:** This repository formalizes the six stated 2026 additive combinatorics theorems (plus companion modules outside `comparator.json`). It does **not** claim a solution to the open asymptotic conjecture of Erdős Problem #142. As required by the Palomar Comparator interface, `PalomarChallenge.lean` states the six theorem signatures using **six deliberate `by sorry` proof placeholders** (with zero `sorry` in definitions). All **six compared Solution proofs in `PalomarSolution.lean`** discharge those statements with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **zero custom axioms**, auditing strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]` (with both Sabatini Solution proofs strictly constructive in `[propext, Quot.sound]`, zero `Classical.choice`).
 
+## Adjacent result on the cap-set constant (4a)
+
+The [32-step construction](capacity32/README.md) gives a computer-assisted candidate **Λ > 2.22965686417**, conditional on Lu’s alphabet and filling results. [Two Lean proofs and two exact checkers](capacity32/) cover the walk exclusion and finite spectral certificates. The [paper](capacity32/paper.pdf) identifies the remaining assumptions. This separate experiment leaves the six comparator declarations unchanged.
+
 ## The 6 Compared Palomar Challenge Declarations (`PalomarChallenge.lean` / `comparator.json`)
 
 | # | Theorem (`TenFrontiers.Palomar.*`) | Primary 2026 Source & Exact Scope | Axioms |
