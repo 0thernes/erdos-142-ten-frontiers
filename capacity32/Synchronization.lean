@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Synchronization of the 32-step ternary cap-set gadget
 

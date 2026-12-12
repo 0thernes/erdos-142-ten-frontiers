@@ -1,4 +1,8 @@
-import TenFrontiers.CapSetLiftingAndTransfer
+module
+
+public import TenFrontiers.CapSetLiftingAndTransfer
+
+@[expose] public section
 
 /-!
 Five normalized spectral enclosures for the 32-step construction.
