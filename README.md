@@ -9,7 +9,7 @@ A self-contained, **zero-Mathlib Lean 4.36.0** formalization of **six theorems f
 
 ## Adjacent result on the cap-set constant (4a)
 
-The [32-step construction](capacity32/README.md) gives a computer-assisted candidate **Λ > 2.22965686417**, conditional on Lu’s alphabet and filling results. [Two Lean proofs and two exact checkers](capacity32/) cover the walk exclusion and finite spectral certificates. The [paper](capacity32/paper.pdf) identifies the remaining assumptions. This separate experiment leaves the six comparator declarations unchanged.
+The [32-step construction](capacity32/README.md) gives a computer-assisted candidate **Λ > 2.22965686417**, conditional on Lu’s alphabet and filling results. [Two Lean proofs and two exact checkers](capacity32/) cover the walk exclusion and finite spectral certificates. The [paper](capacity32/paper.pdf) identifies the remaining assumptions. A subsequent December 14, 2026 pure-kernel Lean 4.36.0 upgrade (`CapSet4a`, archived in the companion Erdős #142 workspace at `04_Research_Campaigns/09_Dec14_Breakthroughs/capset_4a_record/`) pushes this conditional capacity bound to **C₄ > 2.229715339** (18 zero-axiom certificate theorems, `leanchecker --fresh` PASS, surpassing Alex Gu's `2.229710563`, Wu v4 Lean `2.22969266`, and Qian `2.22967114`). These separate experiments leave the six Palomar comparator declarations unchanged.
 
 ## The 6 Compared Palomar Challenge Declarations (`PalomarChallenge.lean` / `comparator.json`)
 

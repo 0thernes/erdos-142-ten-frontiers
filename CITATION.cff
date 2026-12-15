@@ -9,8 +9,8 @@ authors:
     email: "0_0@0thernes.art"
 repository-code: "https://github.com/0thernes/erdos-142-ten-frontiers"
 license: "Apache-2.0"
-version: "1.0.0"
-date-released: "2026-12-04"
+version: "1.0.1"
+date-released: "2026-12-14"
 keywords:
   - "Lean 4"
   - "formal verification"

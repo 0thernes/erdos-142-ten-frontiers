@@ -6,7 +6,7 @@ release_version: "1.0.1"
 project:
   name: "Four 2026 Additive Combinatorics Theorems in Zero-Mathlib Lean 4: Sabatini Class-2 Baer Transfer, Csajbók–Nagy Cyclic 3-AP Saturation, Karingula–Lovett 4-AP Slice Rank, and Elsholtz–Roth Discrete Block Induction"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of six theorems across four 2026 preprints on
+    Zero-Mathlib Lean 4.36.0 formalization (originally registered on Lean 4.35.0 as PALOMAR-2026-12-07-000031) of six theorems across four 2026 preprints on
     progression-free sets, structured as an isolated zero-import 164-line PalomarChallenge.lean
     statement file (whose six theorem declarations use six deliberate by sorry proof placeholders,
     with zero sorry in definitions) paired with PalomarSolution.lean. All six compared Solution
@@ -39,7 +39,10 @@ project:
     gamma = 16), explicit equivalence inT3Bool <-> T3Block, exact grid cardinality 10,522 / 64,000,
     and strict integer per-dimension density comparisons 10522^2 * 24^3 > 7^3 * 64000^2 and
     10522^2 * 250^3 > 73^3 * 64000^2.
-    Additional verified companion modules in TenFrontiers/ lie outside the PalomarChallenge surface.
+    Additional verified companion modules in TenFrontiers/ lie outside the PalomarChallenge
+    comparator.json surface, while the separate adjacent cap-set experiment in capacity32/
+    (conditional on ZeHua Lu's unformalized grouped filling) lies outside both lakefile.toml
+    defaultTargets and comparator.json.
   authors:
     - name: "Alexander Stephen Donahue"
       orcid: "0009-0006-8168-9648"
@@ -121,7 +124,8 @@ sources:
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 verification of all 6 compared Solution proofs in
+    Complete zero-Mathlib Lean 4.36.0 verification (upgraded from Lean 4.35.0, preserving the
+    exact PALOMAR-2026-12-07-000031 PalomarChallenge.lean surface) of all 6 compared Solution proofs in
     PalomarSolution.lean discharging the six deliberate by sorry proof placeholders in the
     zero-import PalomarChallenge.lean statement file (zero sorry in definitions; all six compared
     Solution proofs use zero sorry, zero admit, zero native_decide, and zero custom axioms,
@@ -195,7 +199,7 @@ automation:
       models:
         - "Gemini"
       framework: "Antigravity"
-      tool_setup: "Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker, leanchecker-paranoid, lake check --paranoid, lake comparator --paranoid."
+      tool_setup: "Core Lean 4.36.0 (upgraded from 4.35.0; zero Mathlib, autoImplicit = false), leanchecker, leanchecker-paranoid, lake check --paranoid, lake comparator --paranoid."
       prompting_notes: "Assisted with zero-Mathlib Lean 4.35.0 proof engineering and multi-kernel CI verification under human supervision."
 
 review:
