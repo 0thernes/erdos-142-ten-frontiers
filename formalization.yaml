@@ -44,14 +44,11 @@ project:
     (conditional on ZeHua Lu's unformalized grouped filling) lies outside both lakefile.toml
     defaultTargets and comparator.json.
   authors:
-    - name: "Alexander Stephen Donahue"
-      orcid: "0009-0006-8168-9648"
-      github: "0thernes"
+    - "Alexander Stephen Donahue"
   responsible_maintainers:
-    - name: "Alexander Stephen Donahue"
-      orcid: "0009-0006-8168-9648"
-      github: "0thernes"
+    - "Alexander Stephen Donahue"
   license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
 
 classification:
   arxiv:
