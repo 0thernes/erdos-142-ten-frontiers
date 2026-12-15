@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: "v0.4"
-release_version: "1.0.1"
+release_version: "1.1.1"
 
 project:
   name: "Four 2026 Additive Combinatorics Theorems in Zero-Mathlib Lean 4: Sabatini Class-2 Baer Transfer, Csajbók–Nagy Cyclic 3-AP Saturation, Karingula–Lovett 4-AP Slice Rank, and Elsholtz–Roth Discrete Block Induction"
