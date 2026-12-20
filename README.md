@@ -93,7 +93,7 @@ These values concern ternary cap sets. We make no current priority claim. For th
 
 The following independent projects have their own toolchains and proof boundaries. The links identify the cited snapshots.
 
-- [Five-term digits](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/digits/README.md) and [concentration](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/concentration/README.md).
+- [Five-term digits](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/digits/README.md) and [concentration](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/concentration/README.md). [Replay the four Lean projects](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md). The concentration bound uses the two-interval construction. Combining it with the three-interval alphabet remains [open](https://github.com/0thernes/erdos-142-atlas/issues/20).
 - [Counting triples](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/README.md) and [finite-field line blockers](https://github.com/0thernes/erdos-142-atlas/tree/cf8e012ae79726da1059b0405e4cdc38207c6504/lab/h5_five).
 - [Two-band alphabet](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/prefix_barrier) and [uniform five-term construction](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/five_uniform).
 
@@ -116,3 +116,9 @@ Each project has its own assumptions and verification instructions. The six decl
 - [Cyclotomic spectral cascade](https://github.com/0thernes/erdos-142-cyclotomic-spectral-cascade) · [Archived version](https://doi.org/10.5281/zenodo.25276688)
 - [Bose–Fermi tensor frontiers](https://github.com/0thernes/erdos-142-bose-fermi-tensor-frontiers) · [Archived version](https://doi.org/10.5281/zenodo.25295448)
 - [Vandermonde, cyclotomic and ATG barriers](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers)
+
+## Coverage of SHA256SUMS
+
+With a clean Git checkout, run `python3 inventory.py` to compare every staged path except the manifest with its recorded SHA-256. It also rejects unstaged tracked changes. Generated and untracked files are outside this inventory. The hashes describe the Git blobs before checkout conversion. On an unmodified LF checkout, `sha256sum -c SHA256SUMS` checks the listed files directly. Verify the source revision independently. Neither check runs Lean.
+
+For maintainers, stage the intended files first. Run `python3 inventory.py --write`, review and stage SHA256SUMS, then repeat the check. Earlier tags retain their original file sets.

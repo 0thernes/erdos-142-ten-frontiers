@@ -19,6 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Verify every indexed file against SHA256SUMS
+        run: python3 inventory.py
+
       - name: Install bubblewrap for paranoid kernel sandboxing
         run: |
           sudo apt-get update -qq
