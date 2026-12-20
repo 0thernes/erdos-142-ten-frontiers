@@ -1,9 +1,13 @@
 module
 import PalomarSolution
--- False: exact cardinality of T_3(1/8, 2/5) on (Z/40Z)^3 is 10522, not 10523
-theorem false_t3_card :
-    TenFrontiers.Palomar.sumNat 40 (fun w =>
+
+-- The verified count of 10522 rules out the one-point increase.
+theorem refuteF02 :
+    ¬ (TenFrontiers.Palomar.sumNat 40 (fun w =>
       TenFrontiers.Palomar.sumNat 40 (fun s =>
         TenFrontiers.Palomar.countRangeBool 40 (fun u =>
-          TenFrontiers.Palomar.inT3Bool 10 5 16 u s w))) = 10523 := by
+          TenFrontiers.Palomar.inT3Bool 10 5 16 u s w))) = 10523) := by
+  rw [TenFrontiers.Palomar.elsholtz_roth_T3_beats_EHPS_and_555tery.2.2.1]
   decide
+
+#print axioms refuteF02

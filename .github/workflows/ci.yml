@@ -115,15 +115,8 @@ jobs:
           lake check --paranoid
           lake comparator --config comparator.json --paranoid
 
-      - name: Verify all 10 negative Falsify variants fail elaboration
-        run: |
-          for f in Falsify/*.lean; do
-            if lake env lean "$f" >/dev/null 2>&1; then
-              echo "UNEXPECTEDLY PROVED: $f"
-              exit 1
-            fi
-            echo "fails as expected: $f"
-          done
+      - name: Prove the ten negations and audit their axioms
+        run: lake env python3 Falsify/check.py
 
       - name: Tamper-injecting negative comparator test
         run: |

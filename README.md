@@ -61,11 +61,15 @@ lake env leanchecker --fresh NonVacuity
 lake check --paranoid
 lake comparator --config comparator.json --paranoid
 
-# 5. Verify all 10 negative falsification tests fail elaboration
-for f in Falsify/*.lean; do
-  ! lake env lean "$f"
-done
+# 5. Prove the ten negations and audit their axioms
+lake env python3 Falsify/check.py
 ```
+
+Each file in [Falsify](Falsify/) states and proves the negation of a specific
+modified claim. The script requires all ten files to compile and checks each
+named proof's axiom report against the same three-axiom allowance used above.
+Earlier revisions counted any elaboration failure as a successful negative
+test. Those runs alone provide no proof of the negations.
 
 ## Author & License
 
