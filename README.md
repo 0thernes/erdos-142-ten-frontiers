@@ -15,6 +15,18 @@ These files use Lean without Mathlib. They cover density and transfer in groups,
 
 The release link identifies a fixed edition. For the subsequent verification and manuscript revisions on `main`, cite the exact output of `git rev-parse HEAD` with the repository URL. The published tag is unchanged.
 
+## Which rank bound applies?
+
+For $A$ in an abelian group write $D=\{2a:a\in A\}$. An equal-endpoint solution $x=z\ne y$ is possible when $2x=2y$. Thus one cannot freely carry an estimate from odd-order groups to groups with two-torsion. The [doubling-fibre theorem and Lean replay](https://github.com/0thernes/erdos-142-bose-fermi-tensor-frontiers/tree/297d5d3078dbef401d1d7b2925614596373598e4/errata/doubling/proof) count those ordered triples in $T$ and the solutions with distinct endpoints in $M$. For the indicator tensor of $x+z=2y$ over any field they give
+
+$$
+|A|^2\le (|A|+T+M)\operatorname{sr}(X),\qquad \operatorname{sr}(X)\le |D|.
+$$
+
+Test the omission of $T$ on the whole group $A=({\mathbb Z}/2)^d$ for $d\ge1$. Every solution has $x=z$, every midpoint is allowed, and $X$ is a single nonzero slice. Dropping $T$ would give $|A|^2\le |A|$. The linked proof uses Mathlib in a separate project.
+
+The [cap-set comparison](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/capset_packing) concerns powers of the ternary field, where doubling is injective. Its finite matrix calculation and two recursive packing hypotheses are separate from the formal results in this repository.
+
 ## Six compared statements
 
 The namespace is `TenFrontiers.Palomar`. The first two proofs avoid `Classical.choice`. The table records the dependencies of each compared solution.
