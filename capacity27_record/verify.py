@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent exact-rational verification oracle for the new world-record ternary cap-set bound
+Exact-rational checks for the finite inputs to the conditional cap-set target
 C_4 > 2.2297157343 (Alexander Stephen Donahue, ORCID 0009-0006-8168-9648, 15 December 2026).
 
 Uses ONLY the Python standard library (fractions.Fraction, decimal.Decimal, math, collections, itertools).
@@ -345,10 +345,10 @@ def check_bootstrap():
         for i in (0, 1):
             for j in (0, 1):
                 assert J[i][j] > 0 and J[i][j] * den <= Lmat[i][j] * num
-        S12 = 10**12
+        S12 = 10**12 + 1
         assert J[0][0] < S12 and J[1][1] < S12
-        assert (S12 - J[0][0]) * (S12 - J[1][1]) < J[0][1] * J[1][0]
-        print(f"  round {idx}: z={float(z):.10f} -> C_4 > {float(t):.10f} PASS")
+        assert (S12 - J[0][0]) * (S12 - J[1][1]) <= J[0][1] * J[1][0]
+        print(f"  round {idx}: z={float(z):.10f} -> target {float(t):.10f} PASS")
         prev_t = t
     return prev_t
 
@@ -373,7 +373,69 @@ def check_negative_controls():
     print("  negative tamper controls (2/2): PASS")
 
 
+
+def check_round_sources(tex, lean):
+    """Match Table 2 and all three Perron matrices to both exact data sets."""
+    import re
+
+    def require(condition, where):
+        if not condition:
+            raise ValueError(f"bootstrap source mismatch: {where}")
+
+    def one(pattern, text, where):
+        values = re.findall(pattern, text, re.S)
+        require(len(values) == 1, where)
+        return values[0]
+
+    # The table contains three full rate rows, then three threshold rows.
+    table = one(r"Rd & \$z\$ (.*?)\\label\{tab:rounds\}", tex, "Table 2")
+    rows = re.findall(r"(?m)^(\d+) & (.*?)\\\\[ \t]*$", table)
+    require([i for i, _ in rows] == ["0", "1", "2"] * 2, "row indices")
+    require(len(ROUNDS) == 3, "Python round count")
+    for i, (z, s, v, p, q, xi, oi, t, matrix) in enumerate(ROUNDS):
+        def cells(row):
+            return [F(x) for x in re.findall(r"\$(?:\\mathbf\{)?([0-9.]+)\}?\$", row)]
+
+        require(cells(rows[i][1]) == [z, s, v, p, q], f"TeX rates {i}")
+        require(cells(rows[3+i][1]) == [F(xi, 10**8), F(oi, 10**8), t],
+                f"TeX weights {i}")
+        data = one(rf"def round{i} : RoundCert := \{{(.*?)\}}", lean, f"Lean round {i}")
+        for key, value in zip("zsvpqt", [z, s, v, p, q, t], strict=True):
+            n, d = one(rf"\b{key} := \((\d+), (\d+)\)", data, f"Lean {i} {key}")
+            require(F(int(n), int(d)) == value, f"Lean {i} {key}")
+        for key, value in [("Xi", xi), ("Oi", oi)]:
+            require(int(one(rf"\b{key} := (\d+)", data, key)) == value, f"Lean {i} {key}")
+        entries = [x for row in matrix for x in row]
+        lean_j = one(r"J := ⟨([^⟩]+)⟩", data, f"Lean matrix {i}")
+        tex_j = one(rf"J_{i} = \\begin\{{pmatrix\}}(.*?)\\end\{{pmatrix\}}", tex,
+                    f"TeX matrix {i}")
+        require([int(x) for x in lean_j.split(",")] == entries, f"Lean matrix {i}")
+        require([int(x) for x in tex_j.replace(r"\\", "&").split("&")] == entries,
+                f"TeX matrix {i}")
+
+
+def check_published_parameters():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent
+    tex = (root / "paper.tex").read_text(encoding="utf-8")
+    lean = (root / "BootstrapRecord.lean").read_text(encoding="utf-8")
+    check_round_sources(tex, lean)
+    # Historically printed X_2, then a one-unit change to a Lean numerator.
+    controls = [(tex.replace("161.66482786", "161.66858735"), lean),
+                (tex, lean.replace("5019981255377", "5019981255378"))]
+    for mutated in controls:
+        try:
+            check_round_sources(*mutated)
+        except ValueError:
+            continue
+        raise RuntimeError("round-source negative control was accepted")
+    print("Table 2 and J_0 through J_2 match Lean and Python. Two mutations rejected.")
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Verification requires enabled assertions. Remove -O or -OO.")
+    check_published_parameters()
     mass = check_flag_table()
     print(f"[1/5] FlagTable2222 (m=4, 625 profiles, 477 edges, mass={mass}, eta={float(ETA):.12f}): PASS")
     B_val = check_pivot_code()
@@ -383,6 +445,6 @@ if __name__ == "__main__":
     check_sync27()
     print("[4/5] Sync27 (all 27^3 triples, both halves, asymmetric (13,14) L=27 dim=964): PASS")
     final_t = check_bootstrap()
-    print(f"[5/5] BootstrapRecord (3 rounds from z=2 -> C_4 > {final_t} = {float(final_t):.10f}): PASS")
+    print(f"[5/5] BootstrapRecord (3 rounds from z=2 -> target {final_t} = {float(final_t):.10f}): PASS")
     check_negative_controls()
-    print("ALL VERIFICATION CHECKS PASSED.")
+    print("Finite checks passed. The cap-set transfer remains conditional.")

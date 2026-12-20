@@ -3,7 +3,7 @@ module
 @[expose] public section
 
 /-!
-# World-Record Binary Flag Table (`WIDTH = (2,2,2,2)`, `m = 4`, `η > 0.3184056344`)
+# Binary Flag Table (`WIDTH = (2,2,2,2)`, `m = 4`, `η > 0.3184056344`)
 
 Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 kernel verification of a
 4-block `(2,2,2,2)` binary flag table on `625` profiles (`477` directed edges, `m = 4` residual

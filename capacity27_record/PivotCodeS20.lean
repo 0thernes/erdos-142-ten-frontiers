@@ -3,10 +3,10 @@ module
 @[expose] public section
 
 /-!
-# World-Record Distance-4 Partition Pivot Code (`S = 20`, `189` Codewords, `B > 0.322033912`)
+# A distance-four partition pivot code
 
-Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 kernel verification of a
-globally optimal (`S ≤ 20`) 189-codeword distance-4 pivot code on `10`-element subsets of `{0..29}`.
+These tests check a specific list of 189 codewords and the rational test at b = 126.
+Proving optimality over other admissible codes would require an upper certificate.
 -/
 
 namespace Capacity27Record.PivotCodeS20

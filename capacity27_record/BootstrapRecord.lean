@@ -3,22 +3,12 @@ module
 @[expose] public section
 
 /-!
-# World-Record 3-Round Exact Rational Bootstrap & Spectral Dominance (`C_4 > 2.2297157343`)
+# Integer predicates for three rounds and a Perron lower bound
 
-Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 kernel verification of:
-1. Monotone rational binary-exponentiation soundness lemmas (`powUp_sound`, `powDown_sound`).
-2. All 12 exact rational weighted-recursion `rate_test` inequalities (`(R^b / a)^(127^2 - 1) < a * w^127`)
-   across 3 bootstrap rounds starting from `z₀ = 2` using `η = 21880668589 / 68719476736` (`FlagTable2222`)
-   and `B = 322033912 / 10^9` (`PivotCodeS20`).
-3. Direct in-kernel computation of the exact `2 × 2` integer transfer matrices `L₀, L₁, L₂` for the
-   asymmetric 27-step walk (`t₁ = 13`, `t₂ = 14`, `dim = 964`, `Sync27`) and verification that each
-   scaled floor matrix `J_r` satisfies `J_r * (10^(8*134) * t_r^964) ≤ L_r * (10^12 * t_den^964)`.
-4. Unconditional Perron–Collatz–Wielandt spectral dominance (`perron_2x2_lower_all_powers`) proving
-   `∃ v > 0, ∀ k, (10^12 + 1)^k * v ≤ J_r^k * v` for all three rounds:
-   - Round 0: `z = 2` → `C_4 > 2.229369141`
-   - Round 1: `z = 2.229369141` → `C_4 > 2.229715237`
-   - Round 2: `z = 2.229715237` → **`C_4 > 2.2297157343`** (`+5.171 × 10⁻⁶` over Alex Gu's `2.229710563`,
-     `+2.307 × 10⁻⁵` over Wu v4's `2.22969266`).
+The rate tests compare rounded integer evaluations. Interpreting their rounding
+as bounds on real expressions and deriving the weighted recursion are separate steps.
+The final inequalities concern positive vectors and powers of explicit matrices.
+The passage to the growth rate of cap sets remains conditional.
 -/
 
 namespace Capacity27Record.BootstrapRecord

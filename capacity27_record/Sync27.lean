@@ -3,12 +3,10 @@ module
 @[expose] public section
 
 /-!
-# Asymmetric 27-Step Closed-Walk Synchronization (`t₁ = 13`, `t₂ = 14`, `dim = 964`)
+# Synchronization in the 27-step construction
 
-Zero-Mathlib, strictly constructive (`[propext, Quot.sound]`) Lean 4.36.0 proof that for our
-asymmetric 27-step closed-walk architecture (`13` forward steps followed by `14` reversed steps,
-with globally optimized boundary score vectors shifted by `+20` into `Nat`), any compatible triple
-of accepted closed walks of length `27` must be identical at every step.
+For the specified scores, the compatible accepted triples of closed walks coincide.
+There are 13 forward steps and 14 reversed steps. The result does not optimize scores.
 -/
 
 namespace Capacity27Record.Sync27
