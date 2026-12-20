@@ -4,7 +4,7 @@ version: "v0.4"
 release_version: "1.1.1"
 
 project:
-  name: "Four 2026 Additive Combinatorics Theorems in Zero-Mathlib Lean 4: Sabatini Class-2 Baer Transfer, Csajbók–Nagy Cyclic 3-AP Saturation, Karingula–Lovett 4-AP Slice Rank, and Elsholtz–Roth Discrete Block Induction"
+  name: "Six Results from Four 2026 Additive Combinatorics Preprints in Zero-Mathlib Lean 4: Sabatini Class-2 Baer Transfer, Csajbók–Nagy Cyclic 3-AP Saturation, Karingula–Lovett 4-AP Slice Rank, and Elsholtz–Roth Discrete Block Induction"
   description: >-
     Zero-Mathlib Lean 4.36.0 formalization (originally registered on Lean 4.35.0 as PALOMAR-2026-12-07-000031) of six theorems across four 2026 preprints on
     progression-free sets, structured as an isolated zero-import 164-line PalomarChallenge.lean
@@ -40,9 +40,9 @@ project:
     and strict integer per-dimension density comparisons 10522^2 * 24^3 > 7^3 * 64000^2 and
     10522^2 * 250^3 > 73^3 * 64000^2.
     Additional verified companion modules in TenFrontiers/ lie outside the PalomarChallenge
-    comparator.json surface, while the separate adjacent cap-set experiment in capacity32/
-    (conditional on ZeHua Lu's unformalized grouped filling) lies outside both lakefile.toml
-    defaultTargets and comparator.json.
+    comparator.json surface, while the cap-set supplements in capacity32/ and capacity27_record/ lie outside both
+    lakefile.toml defaultTargets and comparator.json. They check finite certificates. Their
+    asymptotic conclusions require additional analytic arguments.
   authors:
     - "Alexander Stephen Donahue"
   responsible_maintainers:
@@ -129,7 +129,7 @@ status:
     auditing strictly within [propext, Classical.choice, Quot.sound], with both Sabatini Solution
     proofs strictly constructive in [propext, Quot.sound]). The repository also includes companion
     modules in TenFrontiers/ and NonVacuity.lean (211 total proof declarations audited in
-    VerifyAxioms.lean) plus 10 negative falsification tests in Falsify/, outside comparator.json.
+    VerifyAxioms.lean) plus 10 proofs of negations in Falsify/, outside comparator.json.
     This repository formalizes the six stated 2026 theorems; it does not claim a solution to the
     open asymptotic conjecture of Erdos Problem #142.
   sorry_count: 0
@@ -207,5 +207,5 @@ review:
     Not externally peer-reviewed. All 6 compared Solution proofs in PalomarSolution.lean discharge
     the six deliberate by sorry proof placeholders in PalomarChallenge.lean with zero sorry and
     zero custom axioms, audit strictly within [propext, Classical.choice, Quot.sound], and pass
-    independent kernel replay via leanchecker, leanchecker-paranoid, lake check --paranoid, and
+    additional replay via leanchecker, leanchecker-paranoid, lake check --paranoid, and
     lake comparator --paranoid.

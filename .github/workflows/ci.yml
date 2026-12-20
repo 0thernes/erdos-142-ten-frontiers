@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Informational-only 6-kernel, Palomar Comparator & Official Palomar Preflight CI (Lean 4.36.0, zero Mathlib)
+# This workflow checks the declared Lean statements and two finite certificate packages.
 name: CI
 
 on:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   palomar-lean-6kernel:
-    name: Lean 4.36.0 (6-Kernel & Palomar Comparator)
+    name: Lean 4.36.0, refutations and Palomar comparison
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -39,6 +39,7 @@ jobs:
               pathlib.Path("PalomarSolution.lean"),
               pathlib.Path("VerifyAxioms.lean"),
               pathlib.Path("NonVacuity.lean"),
+              *sorted(pathlib.Path("Falsify").glob("*.lean")),
               *sorted(pathlib.Path("TenFrontiers").glob("*.lean")),
           ]
           bad = []
@@ -70,37 +71,8 @@ jobs:
           assert size <= 32768, f"Too large: {size}"
           PY
 
-      - name: Audit axioms across all declarations (strictly within [propext, Classical.choice, Quot.sound])
-        run: |
-          lake env lean VerifyAxioms.lean > ci_axioms.txt
-          diff -u --strip-trailing-cr AXIOMS.txt ci_axioms.txt
-          python3 - <<'PY'
-          import pathlib, re, sys
-          raw = pathlib.Path("ci_axioms.txt").read_text(encoding="utf-8")
-          # Join continuation lines (indented wrapped axiom lists)
-          joined = []
-          for line in raw.splitlines():
-              if line.startswith(" ") and joined:
-                  joined[-1] += " " + line.strip()
-              else:
-                  joined.append(line.strip())
-          entries = [l for l in joined if "depends on axioms" in l or "does not depend on any axioms" in l]
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          bad = []
-          for l in entries:
-              m = re.search(r"'([^']+)'", l)
-              name = m.group(1) if m else ""
-              am = re.search(r"\[(.*)\]", l)
-              axs = [a.strip() for a in am.group(1).split(",") if a.strip()] if am else []
-              for a in axs:
-                  if a not in allowed:
-                      bad.append((name, a))
-          print(f"Audited {len(entries)} declarations; disallowed axioms: {len(bad)}")
-          assert len(entries) >= 205, f"Unexpected declaration count: {len(entries)}"
-          if bad:
-              for b in bad[:20]: print("BAD:", b)
-              sys.exit(1)
-          PY
+      - name: Check 211 named declarations, ten refutations and metadata
+        run: python3 -I -B audit.py
 
       - name: Standalone leanchecker & leanchecker-paranoid
         run: |
@@ -110,13 +82,10 @@ jobs:
           lake env leanchecker-paranoid --fresh PalomarSolution
           lake env leanchecker-paranoid --fresh NonVacuity
 
-      - name: Palomar 6-kernel replay (lake check --paranoid & lake comparator --paranoid)
+      - name: Palomar replay (lake check --paranoid & lake comparator --paranoid)
         run: |
           lake check --paranoid
           lake comparator --config comparator.json --paranoid
-
-      - name: Prove the ten negations and audit their axioms
-        run: lake env python3 Falsify/check.py
 
       - name: Tamper-injecting negative comparator test
         run: |
@@ -131,6 +100,21 @@ jobs:
           PY
           (cd /tmp/neg_palomar && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
           rm -rf /tmp/neg_palomar
+
+  cap-set-supplements:
+    name: Replay both cap-set studies
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the imported library and replay the finite checks
+        run: |
+          lake build TenFrontiers.CapSetLiftingAndTransfer
+          python3 -I -B check_capacity.py
 
   palomar-preflight:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151

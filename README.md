@@ -1,49 +1,37 @@
-# Erdős #142 — Four 2026 Additive Combinatorics Frontier Formalizations (Zero-Mathlib Lean 4.36.0)
+# Erdős #142 · Six Lean results from four additive combinatorics preprints
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20(zero%20Mathlib)-brightgreen.svg)](lean-toolchain)
+[![GitHub CI](https://github.com/0thernes/erdos-142-ten-frontiers/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0thernes/erdos-142-ten-frontiers/actions/workflows/ci.yml) · [Lean 4.36.0](lean-toolchain) · [Apache 2.0](LICENSE) · [Citation](CITATION.cff) · [Release v1.1.1](https://github.com/0thernes/erdos-142-ten-frontiers/releases/tag/v1.1.1)
 
-A self-contained, **zero-Mathlib Lean 4.36.0** formalization of **six theorems from four 2026 preprints** on progression-free sets exposed on an isolated, zero-import `PalomarChallenge.lean` / `PalomarSolution.lean` contract, accompanied by six verified companion modules in `TenFrontiers/`.
+These files use Lean without Mathlib. They cover density and transfer in groups, small maximal progression-free sets, slice rank and a discrete block construction. **Erdős #142 remains open.** The project is self-assessed. The [scope and source correspondence](formalization.yaml) identify the mathematical restrictions and authors of the original preprints.
 
-**One set for every prefix · SP-46 · 20 December 2026.** The [Atlas proof](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.lean) gives one infinite set of nonnegative integers with no nonconstant three-term arithmetic progression. At every positive length $n$ it contains at least $(1/4+1/(4q))r_3(n)$ points in $[0,n)$ for the same positive integer $q$, where $r_3(n)$ is the finite maximum. The [paper](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.pdf) and [replay instructions](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/README.md) use a separate Lean 4.35.0 project. The six comparator statements here are unchanged.
+## How to check a claim
 
-**Related Atlas study · 17 December 2026.** The [five-term digit proofs](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/digits/README.md) use the Lean 4.35.0 standard library. The [concentration proof](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/concentration/README.md) uses Mathlib to obtain the logarithmic power $-1/3$. These results have their own replay instructions and do not change the six Lean 4.36.0 theorems in this repository.
+| Evidence | Coverage | Boundary |
+|---|---|---|
+| [Challenge](PalomarChallenge.lean) · [Solution](PalomarSolution.lean) · [Comparator](comparator.json) | Six named statements. The challenge has six intentional `by sorry` placeholders and no imports. The solution supplies their proofs. | The comparison covers the formal statements below. A reader still needs to compare them with the cited paper versions. |
+| [Dependency queries](VerifyAxioms.lean) · [Expected output](AXIOMS.txt) | 211 distinct named declarations, including the six compared statements. | These are the listed declarations. The file does not inventory every private lemma. |
+| [Ten refutations](Falsify/) · [Checker](Falsify/check.py) | Ten Lean proofs of the negations of the original false propositions. [The audit](audit.py) runs the checker for each named proof and its dependencies. | These proofs are separate from the 211 reports. A compiler error by itself supplies no mathematical evidence. |
+| [27-step manuscript](capacity27_record/paper.pdf) · [32-step manuscript](capacity32/paper.pdf) | Two cap-set studies with their own Lean and Python checks. | The analytic transfers to growth constants require separate review. Neither study is compared by Palomar. |
 
-**Related Atlas study · 20 December 2026.** The separate [Lean 4.35.0 and Mathlib study](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) extends the product bound to unmatched triples at maximum point degree two. It uses a maximum matching favoring pairs with two shared points. The [sharp deletion estimate](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/Credit.lean) additionally requires a charge sum of at most $4b$ for $b$ pairs. The eight-point equality example exceeds this threshold. [The general formal proof remains open](https://github.com/0thernes/erdos-142-atlas/issues/19).
+The release link identifies a fixed edition. For the subsequent verification and manuscript revisions on `main`, cite the exact output of `git rev-parse HEAD` with the repository URL. The published tag is unchanged.
 
-**Related Atlas study · 17 December 2026.** The [triple-counting study](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/README.md) uses Lean 4.35.0 and Mathlib in a separate project. It proves the paired case in Lean and gives a paper argument for the sharp deletion factor. The four formalizations in this repository keep their own toolchain and assumptions.
+## Six compared statements
 
-> **Scope & Honesty Boundary:** This repository formalizes the six stated 2026 additive combinatorics theorems (plus companion modules outside `comparator.json`). It does **not** claim a solution to the open asymptotic conjecture of Erdős Problem #142. As required by the Palomar Comparator interface, `PalomarChallenge.lean` states the six theorem signatures using **six deliberate `by sorry` proof placeholders** (with zero `sorry` in definitions). All **six compared Solution proofs in `PalomarSolution.lean`** discharge those statements with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **zero custom axioms**, auditing strictly within Lean's standard axioms `[propext, Classical.choice, Quot.sound]` (with both Sabatini Solution proofs strictly constructive in `[propext, Quot.sound]`, zero `Classical.choice`).
-
-**Related finite-field study · 17 December 2026.** The [Atlas study](https://github.com/0thernes/erdos-142-atlas/releases/tag/h5-encoding-v1.0.0) uses Lean 4.35.0 to classify five affine placements and verify the abstract Boolean encoding for the line-blocker search in AG(3,5). The upper bound of 70 remains computer-assisted. This separate [proof and replay](https://github.com/0thernes/erdos-142-atlas/tree/cf8e012ae79726da1059b0405e4cdc38207c6504/lab/h5_five) leaves the six preprint statements and their toolchain unchanged.
-
-**Five-term follow-up · 17 December 2026.** The [two-band theorem](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/prefix_barrier) limits the passing alphabet to $3q/5+20$ digits, with sharp limiting density $3/5$. The [five-term construction](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/five_uniform) gives the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with polynomial factor $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. These external studies use Lean 4.35.0. Only the real-valued step needs Mathlib. The six statements compared in this repository are unchanged. [Papers and checked sources](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/five-terms-v1.1.0).
-
-## Ternary cap-set constructions
-
-These studies concern cap sets in powers of the field with three elements. They are separate from the six comparator declarations and from the integer problem.
-
-| Construction | Proposed lower bound | What the proof files establish | What the paper uses |
-|---|---|---|---|
-| [32 steps](capacity32/README.md) | $Λ > 2.22965686417$ | [Walk exclusion](capacity32/Synchronization.lean) and [spectral inequalities](capacity32/Spectral.lean) | [Lu’s alphabet and grouped filling results](capacity32/paper.pdf) |
-| [27 steps](capacity27_record/README.md) | $C_4 > 2.2297157343$ | [Finite certificates, synchronization and matrix growth](capacity27_record/STATEMENT_FIDELITY.md) | [Pivot probabilities, the cap-set construction and the limit argument](capacity27_record/paper.pdf) |
-
-The asymptotic conclusions depend on the paper arguments. Numerical comparisons with particular constructions do not establish priority. The [related Atlas experiments](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/capset_world_record) have their own verification scope.
-
-## The 6 Compared Palomar Challenge Declarations (`PalomarChallenge.lean` / `comparator.json`)
+The namespace is `TenFrontiers.Palomar`. The first two proofs avoid `Classical.choice`. The table records the dependencies of each compared solution.
 
 | # | Theorem (`TenFrontiers.Palomar.*`) | Primary 2026 Source & Exact Scope | Axioms |
 |---:|---|---|---|
-| **1** | `sabatini_lemma_2_1_subgroup_density` | Luca Sabatini ([arXiv:2611.14464v1](https://arxiv.org/abs/2611.14464), Lemma 2.1): finite-group `k`-progression subgroup/subset density monotonicity `\|A\| · \|H\| ≤ r_H · \|G\|` | `[propext, Quot.sound]` |
-| **2** | `sabatini_class2_baer_abelian_transfer` | Luca Sabatini ([arXiv:2611.14464v1](https://arxiv.org/abs/2611.14464), Lemmas 3.2–3.3): generalized even-order Baer trick constructing an abelian group on the subgroup `H² Z(H)` (explicitly proved closed under `1`, `·`, `⁻¹` in `H`) whose `k`-progression-free subsets coincide with those of `H` for every `k` | `[propext, Quot.sound]` |
-| **3** | `csajbok_nagy_thm_1_2_all_m` | Bence Csajbók & Zoltán Lóránt Nagy ([arXiv:2606.30186v1](https://arxiv.org/abs/2606.30186), Theorem 1.2): for every integer `m ≥ 1`, there exists a complete (inclusion-maximal) 3-AP-free subset `A ⊆ ℤ/mℤ` with `\|A\|² < 4m` | `[propext, Classical.choice, Quot.sound]` |
-| **4** | `karingula_lovett_thm_3_k4_maximal_slice_rank` | Sankeerth Rao Karingula & Shachar Lovett ([arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044), Theorem 3, `k = 4`): over every field `F` and finite abelian group `G`, every faithful 4-AP tensor `S : G⁴ → F` has exact slice rank `sr(S) = \|G\|` (both `≤ \|G\|` and `≥ \|G\|`) | `[propext, Classical.choice, Quot.sound]` |
-| **5** | `elsholtz_roth_thm_3_5_block_induction` | Christian Elsholtz & Arnd Roth ([arXiv:2611.40206v1](https://arxiv.org/abs/2611.40206), Theorem 3.5): discrete resolution-`4Q` arbitrary-dimension block induction `B ↦ B⁺(F, β)` for `Q ≥ 1`, `β ≤ Q` | `[propext, Classical.choice, Quot.sound]` |
-| **6** | `elsholtz_roth_T3_beats_EHPS_and_555tery` | Christian Elsholtz & Arnd Roth ([arXiv:2611.40206v1](https://arxiv.org/abs/2611.40206), Lemma 4.2 & Prop. 4.5): discrete 3D block `T₃(1/8, 2/5)` on `(ℤ/40ℤ)³` — non-midpoint reducibility, exact `inT3Bool ↔ T3Block` bridge, exact grid count `10,522 / 64,000`, and strict per-dimension integer density comparisons beating `(7/24)³` and `(73/250)³` | `[propext, Classical.choice, Quot.sound]` |
+| **1** | `sabatini_lemma_2_1_subgroup_density` | Luca Sabatini ([arXiv:2611.14464v1](https://arxiv.org/abs/2611.14464v1), Lemma 2.1): finite-group `k`-progression subgroup/subset density monotonicity `\|A\| · \|H\| ≤ r_H · \|G\|` | `[propext, Quot.sound]` |
+| **2** | `sabatini_class2_baer_abelian_transfer` | Luca Sabatini ([arXiv:2611.14464v1](https://arxiv.org/abs/2611.14464v1), Lemmas 3.2–3.3): generalized even-order Baer trick constructing an abelian group on the subgroup `H² Z(H)` (explicitly proved closed under `1`, `·`, `⁻¹` in `H`) whose `k`-progression-free subsets coincide with those of `H` for every `k` | `[propext, Quot.sound]` |
+| **3** | `csajbok_nagy_thm_1_2_all_m` | Bence Csajbók & Zoltán Lóránt Nagy ([arXiv:2606.30186v1](https://arxiv.org/abs/2606.30186v1), Theorem 1.2): for every integer `m ≥ 1`, there exists a complete (inclusion-maximal) 3-AP-free subset `A ⊆ ℤ/mℤ` with `\|A\|² < 4m` | `[propext, Classical.choice, Quot.sound]` |
+| **4** | `karingula_lovett_thm_3_k4_maximal_slice_rank` | Sankeerth Rao Karingula & Shachar Lovett ([arXiv:2609.27044v1](https://arxiv.org/abs/2609.27044v1), Theorem 3, `k = 4`): over every field `F` and finite abelian group `G`, every faithful 4-AP tensor `S : G⁴ → F` has exact slice rank `sr(S) = \|G\|` (both `≤ \|G\|` and `≥ \|G\|`) | `[propext, Classical.choice, Quot.sound]` |
+| **5** | `elsholtz_roth_thm_3_5_block_induction` | Christian Elsholtz & Arnd Roth ([arXiv:2611.40206v1](https://arxiv.org/abs/2611.40206v1), Theorem 3.5): discrete resolution-`4Q` arbitrary-dimension block induction `B ↦ B⁺(F, β)` for `Q ≥ 1`, `β ≤ Q` | `[propext, Classical.choice, Quot.sound]` |
+| **6** | `elsholtz_roth_T3_beats_EHPS_and_555tery` | Christian Elsholtz & Arnd Roth ([arXiv:2611.40206v1](https://arxiv.org/abs/2611.40206v1), Lemma 4.2 & Prop. 4.5): discrete 3D block `T₃(1/8, 2/5)` on `(ℤ/40ℤ)³` — non-midpoint reducibility, exact `inT3Bool ↔ T3Block` bridge, exact grid count `10,522 / 64,000`, and strict per-dimension integer density comparisons beating `(7/24)³` and `(73/250)³` | `[propext, Classical.choice, Quot.sound]` |
 
-## Companion Verified Modules (`TenFrontiers/`, Outside `comparator.json`)
+## Six companion topics
 
-The repository also includes six companion verified modules audited in `VerifyAxioms.lean` and `NonVacuity.lean` (excluded from `comparator.json` to keep the Palomar Challenge strictly focused on the six declarations from four preprints above):
+These results are outside the six-statement comparison. See the [library imports](TenFrontiers.lean) and [concrete instances](NonVacuity.lean).
+
 - [Exact Roth numbers](TenFrontiers/ExactR3Extension.lean) — `exact_r3_plateau_41_50` proves $r_3(N)=16$ for every integer $41 ≤ N ≤ 50$. The proof combines a 16-point witness on 41 sites with the upper bound on 50 sites. At 51 sites, `exact_r3_51` combines a one-step upper bound with a 17-point witness. The [axiom report](AXIOMS.txt) lists both results and `exact_r3_50`.
 - `TenFrontiers/FourierFreeDensityIncrement.lean` — exact integer `L²` variance identity and pigeonhole increment (motivated by Mark Lewko `arXiv:2605.19310v1`) plus a fixed-density `3/5` Varnavides counting bound.
 - `TenFrontiers/RankinSphereAndSliceObstruction.lean` (Part II) — Behrend/Rankin integer `ℓ_{2m}`-sphere `(2m + 1)`-AP-freeness in `ℤ^d`.
@@ -51,42 +39,62 @@ The repository also includes six companion verified modules audited in `VerifyAx
 - `TenFrontiers/CapSetLiftingAndTransfer.lean` — cap-set product lifting in `𝔽₃^n` and exact integer verification of ZeHua Lu's (`arXiv:2611.30110v1`, App. A.4) Round-9 `2×2` transfer matrices `P₀, P₁, P₂` and 1000th-power inequality.
 - `TenFrontiers/BiasedMakerBreakerKAP.lean` — Beck (1982) biased `(1:q)` potential theorem (generalizing Erdős–Selfridge 1973) instantiated on `k`-APs under exact disjoint board-partition rules.
 
-## Reproduce Locally (Lean 4.36.0, Zero Dependencies)
+## Reproduce the checks
 
-```bash
-# 1. Build all modules, PalomarSolution, NonVacuity, and PalomarChallenge
+Use the pinned Lean toolchain and Python 3.10 or later. Run from a clean checkout. The first block is portable, including on Windows with `python` in place of `python3`.
+
+~~~sh
+git rev-parse HEAD
 lake build
 lake build PalomarChallenge
+python3 -I -B audit.py
+python3 -I -B check_capacity.py
+~~~
 
-# 2. Verify PalomarChallenge.lean compiles with ZERO candidate-local imports
+The first script checks versions, the statement list, the 27-step file manifest, all 211 expected dependency reports and ten additional refutations. The ten files must compile successfully. Older tests that accepted any elaboration failure provide no proof of a negation. To inspect metadata without executing Lean, use `python3 -I -B audit.py --static`. The second script runs both supplements, including the 27 named dependency checks for the 27-step study. A mismatch or a Lean failure exits unsuccessfully.
+
+For sandboxed checks use Linux with bubblewrap, as in the [workflow](.github/workflows/ci.yml). The comparator checks the signatures against the separate challenge module.
+
+~~~sh
 LEAN_PATH="" lean PalomarChallenge.lean
-
-# 3. Compare the selected declarations with AXIOMS.txt, ignoring CRLF differences
-lake env lean VerifyAxioms.lean > ci_axioms.txt
-diff -u --strip-trailing-cr AXIOMS.txt ci_axioms.txt
-
-# 4. Run independent external kernel verification & Palomar comparator
 lake env leanchecker --fresh PalomarSolution
 lake env leanchecker --fresh TenFrontiers
 lake env leanchecker --fresh NonVacuity
+lake env leanchecker-paranoid --fresh PalomarSolution
+lake env leanchecker-paranoid --fresh NonVacuity
 lake check --paranoid
 lake comparator --config comparator.json --paranoid
+~~~
 
-# 5. Prove the ten negations and audit their axioms
-lake env python3 Falsify/check.py
-```
+## Cap-set studies
 
-Each file in [Falsify](Falsify/) states and proves the negation of a specific
-modified claim. The script requires all ten files to compile and checks each
-named proof's axiom report against the same three-axiom allowance used above.
-Earlier revisions counted any elaboration failure as a successful negative
-test. Those runs alone provide no proof of the negations.
+**[Correction to the 27-step paper, Table 2](capacity27_record/README.md).** The revised manuscript aligns twelve rates and six weights with the inputs used by Lean and Python. The three target values and the matrices are unchanged. The replay checks the printed parameters and matrix entries.
 
-## Author & License
+| Study | Proposed bound | Evidence and limits |
+|---|---|---|
+| [27 steps](capacity27_record/README.md) · [TeX](capacity27_record/paper.tex) | $C_4 > 2.2297157343$ | The [proof boundary](capacity27_record/STATEMENT_FIDELITY.md) separates the finite checks from the random-row argument, grouping and limit transfer. Feasibility of the pivot code leaves optimality open. |
+| [32 steps](capacity32/README.md) · [TeX](capacity32/paper.tex) | $\Lambda > 2.22965686417$ | The walk exclusion and numerical certificates rely on the alphabet and grouped filling argument in Lu's work for the asymptotic conclusion. |
 
-- **Author:** Alexander Stephen Donahue ([ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648), GitHub `@0thernes`)
-- **License:** [Apache-2.0](LICENSE)
-- **Companion Atlas:** [`0thernes/erdos-142-atlas`](https://github.com/0thernes/erdos-142-atlas)
+These values concern ternary cap sets. We make no current priority claim. For the interval problem and further projects see the [research Atlas](https://github.com/0thernes/erdos-142-atlas) and [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier).
+
+## Related research at fixed revisions
+
+The following independent projects have their own toolchains and proof boundaries. The links identify the cited snapshots.
+
+- [Five-term digits](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/digits/README.md) and [concentration](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/concentration/README.md).
+- [Counting triples](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/README.md) and [finite-field line blockers](https://github.com/0thernes/erdos-142-atlas/tree/cf8e012ae79726da1059b0405e4cdc38207c6504/lab/h5_five).
+- [Two-band alphabet](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/prefix_barrier) and [uniform five-term construction](https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb069e343546966b4c772b2c654bf7449b5f78f8/lab/five_uniform).
+
+**One set for every prefix · SP-46 · 20 December 2026.** The [Atlas proof](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.lean) gives one infinite set of nonnegative integers with no nonconstant three-term arithmetic progression. At every positive length $n$ it contains at least $(1/4+1/(4q))r_3(n)$ points in $[0,n)$ for the same positive integer $q$, where $r_3(n)$ is the finite maximum. The [paper](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.pdf) and [replay instructions](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/README.md) use a separate Lean 4.35.0 project. The six comparator statements here are unchanged.
+
+**Related Atlas study · 20 December 2026.** The separate [Lean 4.35.0 and Mathlib study](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) extends the product bound to unmatched triples at maximum point degree two. It uses a maximum matching favoring pairs with two shared points. The [sharp deletion estimate](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/Credit.lean) additionally requires a charge sum of at most $4b$ for $b$ pairs. The eight-point equality example exceeds this threshold. [The general formal proof remains open](https://github.com/0thernes/erdos-142-atlas/issues/19).
+
+The [related Atlas experiments](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/capset_world_record) have their own assumptions and checks.
+
+## Authorship
+
+Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · [Author and automation disclosures](formalization.yaml). The manuscripts contain their own source acknowledgments.
+
 
 ## Other research repositories
 
