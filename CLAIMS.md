@@ -1,0 +1,12 @@
+# Claims Ledger
+
+Every headline claim in `README.md` maps to a reproducible command, verification check, and explicit falsification condition (Build Standard B04, B05, B42). **Erdős #142 remains open.**
+
+| ID | Claim | Where it appears | Command | Test / Artifact | Refuted if | Last verified | Status |
+|---|---|---|---|---|---|---|---|
+| C01 | Six Palomar-compared theorems from four 2026 preprints (Sabatini, Csajbók–Nagy, Karingula–Lovett, Elsholtz–Roth) compile in zero-Mathlib Lean 4.36.0 with standard axioms only (first two zero `Classical.choice`). | `README.md`, `formalization.yaml` | `lake build && python3 -I -B audit.py` | `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `AXIOMS.txt`, `comparator.json` | Build fails, `comparator` rejects signature match, or any forbidden axiom appears. | 2026-12-21 (28 jobs, 211 declarations) | verified |
+| C02 | Ten formal negation proofs in `Falsify/` refute deliberately weakened/false statements with zero `sorry` and standard axioms only. | `README.md` | `python3 -I -B audit.py` | `Falsify/*.lean`, `Falsify/check.py` | Any negation file fails to compile or uses non-standard axioms. | 2026-12-21 (10/10 pass) | verified |
+| C03 | Six companion modules (`ExactR3Extension`, `FourierFreeDensityIncrement`, `RankinSphereAndSliceObstruction`, `CountingContainers`, `CapSetLiftingAndTransfer`, `BiasedMakerBreakerKAP`) build cleanly and pass `VerifyAxioms.lean`. | `README.md` | `lake build && python3 -I -B audit.py` | `TenFrontiers/*.lean`, `NonVacuity.lean`, `AXIOMS.txt` | `lake build` fails or `AXIOMS.txt` drifts from live Lean output. | 2026-12-21 (28 jobs, 211 declarations) | verified |
+| C04 | Finite cap-set certificate supplements (`capacity27_record`, `capacity32`) replay their finite matrices and 27 named dependency reports. | `README.md` | `python3 -I -B check_capacity.py` | `capacity27_record/`, `capacity32/`, `SHA256SUMS.txt` | Any hash mismatch, matrix check failure, or Lean axiom drift. | 2026-12-21 (verified in CI + local) | verified (finite certificates only; asymptotic transfers separate) |
+| C05 | All tracked Git blobs match `SHA256SUMS` with zero unstaged drift. | `README.md` | `python3 inventory.py` | `SHA256SUMS`, `inventory.py` | Any tracked file differs from its recorded SHA-256 digest. | 2026-12-21 | verified |
+| C06 | Erdős #142 asymptotic formula for $r_k(N)$ is solved. | Not claimed (explicitly disclaimed) | N/A | `README.md`, `LIMITATIONS.md` | N/A — explicitly open worldwide. | 2026-12-21 | open (not claimed) |
