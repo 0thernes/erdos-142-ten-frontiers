@@ -112,6 +112,9 @@ Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-
 
 Each project has its own assumptions and verification instructions. The six declarations above do not certify these results.
 
+- [131/131 Audited Zero-Mathlib Lean 4.36.0 Suite (`0TH-2026-066`)](https://github.com/0thernes/erdos-142-iter136-audited-lean4) (`v1.0.0`, `6f477499`, `123,453` lines, `4,885` public theorems, `13` formal Lean refutations of raw browser defects; raw extracts preserved at `3/131`)
+- [M03 v6 Fixed-Field Working Paper & Companion Checks](https://github.com/0thernes/erdos-142-m03-shared-shift-draft) (`v1.0.1`, `9fe1ddea`, 24-page fixed-$\mathbb{F}_p^n$ draft + `Merge.lean` & `Tags.lean`; unrefereed, Erdős #142 remains open)
+- [76-Repo Erdős #142 Observatory & ISR-IPB v56.0 Audited Atlas](https://0thernes.github.io/erdos142-battlespace-dashboard/atlas-v56.html) ([Observatory](https://0thernes.github.io/erdos142-battlespace-dashboard/))
 - [Signed asymmetric Behrend construction](https://github.com/0thernes/erdos-142-behrend-4c-signed-asymmetric)
 - [Cyclotomic spectral cascade](https://github.com/0thernes/erdos-142-cyclotomic-spectral-cascade) · [Archived version](https://doi.org/10.5281/zenodo.25276688)
 - [Bose–Fermi tensor frontiers](https://github.com/0thernes/erdos-142-bose-fermi-tensor-frontiers) · [Archived version](https://doi.org/10.5281/zenodo.25295448)
