@@ -9,6 +9,7 @@ authors:
     email: "0_0@0thernes.art"
 repository-code: "https://github.com/0thernes/erdos-142-ten-frontiers"
 license: "Apache-2.0"
+doi: "10.5281/zenodo.25240538"
 version: "1.1.1"
 date-released: "2026-12-15"
 keywords:
