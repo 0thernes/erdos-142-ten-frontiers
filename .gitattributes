@@ -1,2 +1,3 @@
-capacity27_record/* text eol=lf
-capacity27_record/*.pdf binary
+# Keep checkout bytes consistent with the inventory on Windows and Linux.
+* text=auto eol=lf
+*.pdf binary
